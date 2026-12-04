@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>규칙으로 굳히는 길</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: W4 「책상 위에 올리는 길」과 같은 3탭(공용/동균님용/우주님용) 시리즈. Eval(채점 기준) → 사람이 확인하는 구조(판정·근거·확신도) → 결정론적 규칙화 → 하네스와 회고(Evolve) → W6 발표 준비. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --sunk:#E8ECF3; --ink:#141C28; --muted:#566275; --line:#D3DAE5;
+  --hot:#C4302B; --hot-bg:#FBE6E4;
+  --blue:#1F55CC; --blue-bg:#E3EBFC;
+  --amber:#8F5400; --amber-bg:#FAEDD6;
+  --teal:#0F6E56; --teal-bg:#DFF4EE;
+  --display:"Hahmlet","Noto Serif KR","Apple SD Gothic Neo",serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E131A; --surface:#161D27; --sunk:#1F2835; --ink:#E7ECF3; --muted:#9AA6B8; --line:#2B3545;
+    --hot:#FF7067; --hot-bg:#3A1917;
+    --blue:#8CB0FF; --blue-bg:#17264A;
+    --amber:#E7B25C; --amber-bg:#3A2A0E;
+    --teal:#5AD6B3; --teal-bg:#10352B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E131A; --surface:#161D27; --sunk:#1F2835; --ink:#E7ECF3; --muted:#9AA6B8; --line:#2B3545;
+  --hot:#FF7067; --hot-bg:#3A1917;
+  --blue:#8CB0FF; --blue-bg:#17264A;
+  --amber:#E7B25C; --amber-bg:#3A2A0E;
+  --teal:#5AD6B3; --teal-bg:#10352B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-0.02em}
+h2{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800}
+h3{font-size:1rem;font-weight:600}
+p{margin:0}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;background:var(--sunk);border-radius:4px;padding:0 5px}
+
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.lead{font-size:1.05rem;color:var(--muted);max-width:44em}
+.lead strong{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.hero-text{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stamp-card{width:258px;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:14px 16px;font-size:.84rem;line-height:1.85}
+.stamp-card div{display:flex;gap:10px;border-bottom:1px solid var(--line)}
+.stamp-card div:last-child{border-bottom:0}
+.stamp-card span{color:var(--muted);flex:none;width:4.8em}
+.stamp-card b{font-family:var(--display);font-weight:800}
+.stamp-card .hot{color:var(--hot)}
+
+.track-nav{position:sticky;top:10px;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid var(--ink);border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:0 6px 20px rgba(20,28,40,.08)}
+.track-btn{background:transparent;border:1px solid transparent;border-radius:8px;padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;transition:all .15s;min-width:0}
+.track-btn:hover{background:var(--sunk)}
+.track-btn .tb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.track-btn b{font-family:var(--display);font-size:1.02rem;line-height:1.3}
+.track-btn .tb-cnt{font-family:var(--mono);font-size:.75rem;padding:1px 7px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.track-btn small{font-size:.8rem;color:var(--muted);line-height:1.35}
+.track-btn[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.track-btn[aria-selected="true"] small{color:color-mix(in srgb,var(--bg) 78%,transparent)}
+.track-btn[aria-selected="true"] .tb-cnt{background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg)}
+.track-btn[data-tab="donggyun"][aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.track-btn[data-tab="wooju"][aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.track-btn[data-tab="donggyun"][aria-selected="true"] small,.track-btn[data-tab="wooju"][aria-selected="true"] small{color:rgba(255,255,255,.85)}
+.track-btn[data-tab="donggyun"][aria-selected="true"] .tb-cnt,.track-btn[data-tab="wooju"][aria-selected="true"] .tb-cnt{background:rgba(255,255,255,.22);color:#fff}
+
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+section.mod.is-hidden{display:none}
+.mod-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.tag{font-size:.74rem;font-weight:600;letter-spacing:.06em;color:var(--hot);border:1px solid var(--hot);border-radius:999px;padding:0 9px;line-height:1.7;white-space:nowrap}
+.tag.blue{color:var(--blue);border-color:var(--blue)}
+.tag.teal{color:var(--teal);border-color:var(--teal)}
+.cap{color:var(--muted);font-size:.95rem;flex-basis:100%;max-width:58em}
+.cap strong{color:var(--ink)}
+
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font-size:.88rem;color:var(--muted);max-width:62em}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body);fill:var(--ink)}
+svg .t{font-size:14px;font-weight:600}
+svg .s{font-size:12px;fill:var(--muted);font-weight:400}
+svg .hot-t{fill:var(--hot);font-size:13px;font-weight:600}
+svg .b-t{fill:var(--blue);font-size:13px;font-weight:600}
+svg .tl-t{fill:var(--teal);font-size:13px;font-weight:600}
+svg .a-t{fill:var(--amber);font-size:13px;font-weight:600}
+svg .lane{font-size:13px;font-weight:600;fill:var(--muted)}
+svg .bx{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+svg .bx.hotb{fill:var(--hot-bg);stroke:var(--hot);stroke-width:2}
+svg .bx.blueb{fill:var(--blue-bg);stroke:var(--blue);stroke-width:1.8}
+svg .bx.tealb{fill:var(--teal-bg);stroke:var(--teal);stroke-width:1.8}
+svg .bx.ambb{fill:var(--amber-bg);stroke:var(--amber);stroke-width:1.6}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:1.5}
+svg .ln.hot{stroke:var(--hot);stroke-width:2.2}
+svg .ln.blue{stroke:var(--blue);stroke-width:2}
+svg .ln.teal{stroke:var(--teal);stroke-width:2}
+svg .ln.dash{stroke:var(--muted);stroke-dasharray:5 4}
+svg .ah{fill:var(--ink)} svg .ah.hot{fill:var(--hot)} svg .ah.blue{fill:var(--blue)} svg .ah.teal{fill:var(--teal)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cell{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px;min-width:0}
+.cell>span{font-size:.76rem;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.cell>b{font-family:var(--display);font-size:1.05rem;line-height:1.4}
+.cell small{color:var(--muted);font-size:.88rem;line-height:1.55}
+.cell.hot{border-color:var(--hot);background:var(--hot-bg)}
+.cell.blue{border-color:var(--blue);background:var(--blue-bg)}
+.cell.teal{border-color:var(--teal);background:var(--teal-bg)}
+
+/* 인터랙티브 확인 분기 데모 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:.88rem;font-weight:600;transition:all .15s}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gate-box{border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);padding:16px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.kv{margin:0;display:grid;grid-template-columns:5.2em 1fr;gap:6px 10px;font-size:.9rem}
+.kv dt{color:var(--muted);font-size:.8rem;padding-top:2px}
+.kv dd{margin:0}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:600}
+.badge.ok{background:var(--teal-bg);color:var(--teal)}
+.badge.warn{background:var(--amber-bg);color:var(--amber)}
+.badge.stop{background:var(--hot-bg);color:var(--hot)}
+.gate-action{border-left:3px solid var(--ink);padding-left:14px;display:flex;flex-direction:column;gap:6px}
+.gate-action.ok{border-color:var(--teal)}
+.gate-action.warn{border-color:var(--amber)}
+.gate-action.stop{border-color:var(--hot)}
+.gate-action b{font-family:var(--display);font-size:1.06rem}
+.gate-action small{color:var(--muted);font-size:.88rem;line-height:1.55}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-size:.8rem;font-weight:600}
+tbody th{font-weight:600;white-space:nowrap}
+
+.say{border-top:2px solid var(--ink);padding-top:14px;font-family:var(--display);font-size:clamp(1.02rem,2.3vw,1.25rem);line-height:1.6;font-weight:600;max-width:44em}
+.say small{display:block;font-family:var(--body);font-weight:400;font-size:.86rem;color:var(--muted);margin-top:6px}
+.jump-row{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}
+.jump-btn{background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 14px;font-size:.88rem;font-weight:600}
+.jump-btn.blue{border-color:var(--blue);color:var(--blue)}
+.jump-btn.teal{border-color:var(--teal);color:var(--teal)}
+.src{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+
+@media (max-width:800px){
+  .hero,.grid2,.grid3,.grid4,.gate-box{grid-template-columns:1fr}
+  .track-nav{grid-template-columns:1fr;position:static}
+  .mod{padding:16px}
+  .wide{min-width:720px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">AI AGENT 스터디 · W5 읽을거리 · Eval과 결정론적 규칙화</span>
+    <h1>규칙으로 굳히는 길</h1>
+    <p class="lead">도구를 설치하고 에이전트를 한 번 돌려 보는 것만으로는 아직 반자동의 입구에도 서지 못합니다. <strong>내가 결과를 채점(Eval)하고, 흔들리지 않는 기준을 결정론적 규칙으로 굳혔을 때</strong> 비로소 에이전트화가 시작됩니다.</p>
+  </div>
+  <div class="stamp-card" aria-label="W5 안내 요약">
+    <div><span>기간</span><b>12/7 ~ 12/13</b></div>
+    <div><span>핵심 주제</span><b>Eval · 규칙 · 하네스</b></div>
+    <div><span>최종 발표</span><b class="hot">W6 (~12/20)</b></div>
+  </div>
+</header>
+
+<nav class="track-nav" role="tablist" aria-label="W5 읽을거리 대상별 탭">
+  <button class="track-btn" type="button" role="tab" data-tab="common" aria-selected="true">
+    <span class="tb-top"><b>공용</b><span class="tb-cnt">5절</span></span>
+    <small>Eval · 사람 확인 구조 · 결정론적 규칙 · 하네스 · W6 준비</small>
+  </button>
+  <button class="track-btn" type="button" role="tab" data-tab="donggyun" aria-selected="false">
+    <span class="tb-top"><b>동균님용</b><span class="tb-cnt">RAG · SSOT</span></span>
+    <small>전처리·후처리 반복 루프 · 결정론적 숫자 검증 · SSOT</small>
+  </button>
+  <button class="track-btn" type="button" role="tab" data-tab="wooju" aria-selected="false">
+    <span class="tb-top"><b>우주님용</b><span class="tb-cnt">시각화 · Eval</span></span>
+    <small>저장 이유 편향 차단 · 위키 시각화 · 8건 Eval · 리서치 비교</small>
+  </button>
+</nav>
+
+<!-- 1. Eval부터 (공용) -->
+<section class="mod" data-tracks="common">
+  <div class="mod-head">
+    <span class="tag">1. Eval부터</span>
+    <h2>채점표(Eval)가 없으면 고쳐도 나아졌는지 알 수 없다</h2>
+    <p class="cap">프롬프트를 바꾸고 모델을 바꾼 뒤 「왠지 좋아진 것 같다」는 느낌으로 넘어가면, 한 문제가 고쳐질 때 다른 두 문제가 조용히 깨집니다. <strong>고정된 질문 묶음(정답 셋)과 합격선</strong>을 먼저 잠가 두어야 개선이 쌓입니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 204" role="img" aria-label="Eval이 없으면 감으로 수정하다 방향을 잃고, Eval이 있으면 기준선 측정, 한 가지 변경, 재측정, 채택 또는 되돌리기 고리가 돌아 품질이 꾸준히 올라간다">
+        <defs>
+          <marker id="m1k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="m1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <text class="lane" x="16" y="24">Eval 없이 고칠 때</text>
+        <line class="ln dash" x1="216" y1="58" x2="296" y2="58" marker-end="url(#m1k)"/>
+        <line class="ln dash" x1="536" y1="58" x2="616" y2="58" marker-end="url(#m1k)"/>
+        <g text-anchor="middle">
+          <rect class="bx" x="16" y="34" width="200" height="48" rx="6"/><text class="t" x="116" y="63">프롬프트 · 코드 수정</text>
+          <rect class="bx" x="300" y="34" width="236" height="48" rx="6"/><text class="t" x="418" y="63">질문 1개만 보고 「괜찮네」</text>
+          <rect class="bx ambb" x="620" y="34" width="324" height="48" rx="6"/><text class="a-t" x="782" y="63">다른 질문이 깨져도 모름 (반복 불가)</text>
+        </g>
+
+        <text class="hot-t" x="16" y="116">Eval을 잠가 두고 고칠 때 (이번 주 방식)</text>
+        <line class="ln" x1="196" y1="154" x2="236" y2="154" marker-end="url(#m1k)"/>
+        <line class="ln" x1="420" y1="154" x2="460" y2="154" marker-end="url(#m1k)"/>
+        <line class="ln hot" x1="650" y1="154" x2="690" y2="154" marker-end="url(#m1h)"/>
+        <path class="ln hot" d="M818 180V198H328V184" marker-end="url(#m1h)"/>
+        <g text-anchor="middle">
+          <rect class="bx blueb" x="16" y="128" width="180" height="52" rx="6"/><text class="b-t" x="106" y="150">① 기준선 측정</text><text class="s" x="106" y="169">정답 셋 전체 점수 기록</text>
+          <rect class="bx" x="240" y="128" width="180" height="52" rx="6"/><text class="t" x="330" y="150">② 한 가지만 변경</text><text class="s" x="330" y="169">전처리 · 검색 · 규칙 1건</text>
+          <rect class="bx" x="464" y="128" width="186" height="52" rx="6"/><text class="t" x="557" y="150">③ 같은 셋 재측정</text><text class="s" x="557" y="169">전후 점수 나란히 비교</text>
+          <rect class="bx hotb" x="694" y="128" width="250" height="52" rx="6"/><text class="hot-t" x="819" y="150">④ 올랐으면 유지 · 아니면 되돌림</text><text class="s" x="819" y="169">증거가 쌓이는 개선 루프</text>
+        </g>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid3">
+    <div class="cell"><span>정답 셋 고정</span><b>질문을 바꾸지 않는다</b><small>수정할 때마다 질문이 달라지면 비교가 성립하지 않습니다. 동균 13문항(기존 10 + 함정 3), 우주 8사례(유행 5 + 비유행 3)를 고정합니다.</small></div>
+    <div class="cell hot"><span>스칼라 합격선</span><b>「내 점수보다 밑」을 수치로</b><small>감상으로 「별로다」 대신 「출처 누락 0건」「숫자 일치율 90%」「내 판정과 일치 6/8 이상」처럼 합격선을 숫자로 적습니다.</small></div>
+    <div class="cell"><span>함정 문항 포함</span><b>모를 때 멈추는지도 채점</b><small>자료에 답이 없는 질문이나 개인 우연 메모를 일부러 섞어 두어야, AI가 지어내지 않고 「확인 안 됨」으로 멈추는지 검증할 수 있습니다.</small></div>
+  </div>
+</section>
+
+<!-- 2. 사람이 확인하는 구조 (공용) -->
+<section class="mod" data-tracks="common">
+  <div class="mod-head">
+    <span class="tag">2. 사람이 확인하는 구조</span>
+    <h2>판정 · 근거 · 확신도 세 칸으로 멈출 자리를 만든다</h2>
+    <p class="cap">AI에게 「알아서 끝까지 답해 줘」라고 맡기면, 근거가 약할 때도 자신 있게 답을 지어냅니다. <strong>세 칸을 반드시 함께 출력하게 만들고, 조건이 안 맞으면 사람에게 넘겨 멈추는 분기</strong>를 둡니다.</p>
+  </div>
+
+  <div class="tabs" role="group" aria-label="출력 상태별 사람 확인 분기 체험">
+    <button class="tab" type="button" data-gate="high" aria-pressed="true">① 근거 충분 · 확신 높음</button>
+    <button class="tab" type="button" data-gate="low" aria-pressed="false">② 수치 충돌 · 확신 낮음</button>
+    <button class="tab" type="button" data-gate="none" aria-pressed="false">③ 근거 없음 · 함정 질문</button>
+  </div>
+
+  <div class="gate-box">
+    <dl class="kv" id="gateKv"></dl>
+    <div class="gate-action" id="gateAction"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="cell">
+      <span>왜 세 칸이 세트인가</span>
+      <b>판정만 있으면 검수할 수 없다</b>
+      <small>근거 파일과 쪽 번호가 없으면 사람이 원본을 열어 확인할 수 없고, 확신도가 없으면 어떤 항목부터 우선 검토해야 할지 가릴 수 없습니다.</small>
+    </div>
+    <div class="cell hot">
+      <span>피드백 환류</span>
+      <b>사람이 고친 기록이 다음 규칙이 된다</b>
+      <small>사람이 「아님」이나 「수정」으로 고친 사례를 그냥 흘려보내지 않고 지시 파일(<code>CLAUDE.md</code>)과 스킬에 반영해야 같은 실수가 줄어듭니다.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 결정론적 규칙화 (공용) -->
+<section class="mod" data-tracks="common">
+  <div class="mod-head">
+    <span class="tag blue">3. 결정론적 규칙화</span>
+    <h2>말로 부탁할 일과 코드·규칙으로 못 박을 일을 나눈다</h2>
+    <p class="cap">LLM은 확률적으로 움직여 같은 지시도 가끔 어깁니다. <strong>형식·날짜·숫자 존재 여부·링크 유무처럼 맞고 틀림이 분명한 검사는 코드와 체크리스트(결정론적 규칙)로 분리</strong>해야 품질이 흔들리지 않습니다.</p>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <thead>
+        <tr><th>역할</th><th>LLM에게 맡길 일 (확률적)</th><th>코드 · 규칙으로 못 박을 일 (결정론적)</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>동균 · RAG</th><td>질문 의도 해석, 검색된 여러 조각의 맥락 종합, 서술 요약</td><td>실제 검색어·호출 횟수 로그 기록, 답변 속 숫자가 검색 카드에 있는지 대조, 문서·쪽 표기 누락 검사, 근거 0건 시 「확인 안 됨」 강제</td></tr>
+        <tr><th>우주 · Wiki</th><td>스크랩 요약, 페이지 간 새 연결 후보 제안, 기획 초안 작성</td><td>필수 4칸(본 것·저장 이유·취향 거리·개인 우연 여부) 누락 검사, 카테고리·키워드 빈도 집계, 고립 페이지(링크 0개) 탐지, 저장 이유 원문 불변 검사</td></tr>
+        <tr><th>공통 · 운영</th><td>작업 계획 초안 작성, 회고 요약, 개선 후보 제안</td><td>정답 셋 점수 자동 계산, 테스트 통과 여부, Hook 자동 점검, PR 전 사람 승인 멈춤</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="say">주도권을 유지하며 원하는 품질을 내고, 그 기준을 결정론적 규칙으로 굳혔을 때 비로소 오케스트레이션과 에이전트화가 시작됩니다.<small>말로 매번 「빠뜨리지 마」라고 부탁하는 단계를 벗어나야 반복 가능한 자동화가 됩니다.</small></p>
+</section>
+
+<!-- 4. 수동 → 하네스 → 회고 (공용) -->
+<section class="mod" data-tracks="common">
+  <div class="mod-head">
+    <span class="tag">4. 하네스 실전 순서</span>
+    <h2>수동 1바퀴 → 하네스 설치 → 1건 시험 → Eval 회고</h2>
+    <p class="cap">이번 주에는 두 분 모두 <a href="https://github.com/revfactory/harness" target="_blank" rel="noopener">revfactory/harness</a>를 실제로 설치해 한 바퀴 돌려 봅니다. 핵심은 <strong>하네스를 만들기 전에 수동으로 한 번 해 보고, 만든 뒤에는 반드시 내 평가표로 채점해 회고(<code>/harness:evolve</code>)하는 것</strong>입니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 156" role="img" aria-label="1단계 수동 유즈케이스 1건 완료, 2단계 하네스 설치 및 프로젝트 설명으로 뼈대 생성, 3단계 생성된 스킬로 같은 유즈케이스 1건 실행, 4단계 내 Eval 기준으로 채점 후 harness evolve로 규칙 진화">
+        <defs><marker id="m4k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+        <marker id="m4h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah hot" d="M0 0L10 5L0 10z"/></marker></defs>
+        <line class="ln" x1="214" y1="68" x2="248" y2="68" marker-end="url(#m4k)"/>
+        <line class="ln" x1="452" y1="68" x2="486" y2="68" marker-end="url(#m4k)"/>
+        <line class="ln hot" x1="690" y1="68" x2="724" y2="68" marker-end="url(#m4h)"/>
+        <path class="ln hot" d="M834 114V140H588V118" marker-end="url(#m4h)"/>
+        <g text-anchor="middle">
+          <rect class="bx" x="16" y="24" width="198" height="88" rx="8"/>
+          <text class="lane" x="115" y="46">1단계 · 수동</text>
+          <text class="t" x="115" y="70">유즈케이스 1바퀴</text>
+          <text class="s" x="115" y="92">어디가 막히는지 직접 확인</text>
+
+          <rect class="bx blueb" x="252" y="24" width="200" height="88" rx="8"/>
+          <text class="b-t" x="352" y="46">2단계 · 하네스 생성</text>
+          <text class="t" x="352" y="70">하네스 구성해줘</text>
+          <text class="s" x="352" y="92">목적 · 규칙 · 점검 도구 설명</text>
+
+          <rect class="bx" x="490" y="24" width="200" height="88" rx="8"/>
+          <text class="lane" x="590" y="46">3단계 · 스킬 실행</text>
+          <text class="t" x="590" y="70">실제 1건 돌려 보기</text>
+          <text class="s" x="590" y="92">아직 반자동 입구 전</text>
+
+          <rect class="bx hotb" x="728" y="24" width="212" height="88" rx="8"/>
+          <text class="hot-t" x="834" y="46">4단계 · Eval &amp; 진화</text>
+          <text class="t" x="834" y="70">채점 → 하네스 회고해줘</text>
+          <text class="s" x="834" y="92">부족한 기준을 스킬에 반영</text>
+          <text class="hot-t" x="710" y="136">수정된 스킬로 다시 채점</text>
+        </g>
+      </svg>
+    </div>
+  </figure>
+</section>
+
+<!-- 5. W6 발표 미리 보기 (공용) -->
+<section class="mod" data-tracks="common">
+  <div class="mod-head">
+    <span class="tag">5. 다음 주(W6) 최종 발표</span>
+    <h2>이번 주 산출물이 그대로 W6 발표 장표가 된다</h2>
+    <p class="cap">스터디는 <strong>총 6주(12/20 마무리)</strong>입니다. 이번 주 W5 과제를 끝내면 W6 발표에 필요한 다섯 꼭지가 이미 갖춰집니다.</p>
+  </div>
+  <div class="grid4">
+    <div class="cell"><span>① 문제</span><b>내가 풀려던 일</b><small>W1~W3에서 부딪힌 구체적인 한계와 출발 점수</small></div>
+    <div class="cell"><span>② 구조</span><b>내 시스템과 규칙</b><small>RAG 파이프라인 또는 위키·시각화·하네스 구조</small></div>
+    <div class="cell blue"><span>③ 데모 + Eval</span><b>전후 비교표</b><small>무엇을 바꿔서 점수와 판정이 어떻게 달라졌는가</small></div>
+    <div class="cell hot"><span>④ 한계 · 다음</span><b>남은 과제</b><small>아직 자동화 못 한 부분과 다음에 고칠 1순위</small></div>
+  </div>
+  <div class="jump-row">
+    <button class="jump-btn blue" type="button" data-jump="donggyun">동균님용 전략 보기 →</button>
+    <button class="jump-btn teal" type="button" data-jump="wooju">우주님용 전략 보기 →</button>
+  </div>
+</section>
+
+<!-- 동균님용 탭 -->
+<section class="mod" data-tracks="donggyun">
+  <div class="mod-head">
+    <span class="tag blue">동균님용 · RAG 후속 개선 루프</span>
+    <h2>측정 1에서 측정 4까지: 한 번에 하나씩 바꾸고 기록한다</h2>
+    <p class="cap">W3 진행 로그에서 직접 도출한 세 가지 다음 할 일(검색 로그 · 숫자 검증 · 하이브리드)이 이번 주 W5의 뼈대입니다. 여기에 <strong>리랭킹 · 13문항 SSOT 평가표 · 하네스 1건 실전</strong>까지 연결합니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 156" role="img" aria-label="측정 2(관측 로그와 함정 3문항 추가 기준선)에서 전처리와 하이브리드 적용 후 측정 3, 리랭킹과 결정론적 숫자 검증 적용 후 측정 4로 이어지고, 전 과정을 eval-ssot.md에 고정한다">
+        <defs><marker id="mdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah blue" d="M0 0L10 5L0 10z"/></marker></defs>
+        <line class="ln blue" x1="214" y1="68" x2="248" y2="68" marker-end="url(#mdb)"/>
+        <line class="ln blue" x1="452" y1="68" x2="486" y2="68" marker-end="url(#mdb)"/>
+        <line class="ln blue" x1="690" y1="68" x2="724" y2="68" marker-end="url(#mdb)"/>
+        <g text-anchor="middle">
+          <rect class="bx" x="16" y="24" width="198" height="92" rx="8"/>
+          <text class="lane" x="115" y="46">실전 1 · 기준선</text>
+          <text class="t" x="115" y="68">관측 로그 + 측정 2</text>
+          <text class="s" x="115" y="88">검색어·호출 횟수 출력</text>
+          <text class="s" x="115" y="104">10문항 + 함정 3문항</text>
+
+          <rect class="bx blueb" x="252" y="24" width="200" height="92" rx="8"/>
+          <text class="b-t" x="352" y="46">실전 2 · 1차 검색</text>
+          <text class="t" x="352" y="68">전처리 + 하이브리드</text>
+          <text class="s" x="352" y="88">표 문맥 헤더 + 키워드 결합</text>
+          <text class="s" x="352" y="104">→ 측정 3 기록</text>
+
+          <rect class="bx hotb" x="490" y="24" width="200" height="92" rx="8"/>
+          <text class="hot-t" x="590" y="46">실전 3 · 후속 검증</text>
+          <text class="t" x="590" y="68">리랭킹 + 숫자 검증기</text>
+          <text class="s" x="590" y="88">코드로 숫자·출처 대조</text>
+          <text class="s" x="590" y="104">→ 측정 4 · 3칸 출력</text>
+
+          <rect class="bx" x="728" y="24" width="216" height="92" rx="8"/>
+          <text class="lane" x="836" y="46">실전 4·5 · 고정</text>
+          <text class="t" x="836" y="68">하네스 + SSOT 표</text>
+          <text class="s" x="836" y="88">harness 실전 1건 · 회고</text>
+          <text class="s" x="836" y="104">docs/eval-ssot.md 완성</text>
+        </g>
+        <text class="s" x="16" y="144">규칙: 한 단계를 바꾼 뒤 점수가 떨어지면 그대로 두지 말고 이유를 기록한 뒤 되돌리거나 조정합니다.</text>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid2">
+    <div class="cell blue">
+      <span>결정론적 숫자 검증기란</span>
+      <b>W3 1번 리튬 오답을 코드로 막는다</b>
+      <small>W3에서 RAG가 받은 카드에 184만 t과 54만 t이 모두 있었는데 하나만 답했습니다. 답변 생성 뒤 정규식·코드로 「검색 카드에 있는 핵심 수치 후보가 답변에 누락되지 않았는지, 복수 수치가 기준과 함께 표기됐는지」를 자동 확인해 경고합니다.</small>
+    </div>
+    <div class="cell">
+      <span>SSOT 자료화 연결</span>
+      <b><code>docs/eval-ssot.md</code>를 단일 기준으로</b>
+      <small>관심 보이신 SSOT와 LLM Wiki 개념을 바로 적용합니다. 평가 질문, 채점 규칙, 측정 1~4 이력, 실패 원인 분석을 한 기준 문서에 두고, 하네스와 에이전트가 항상 이 문서를 읽고 일하게 연결합니다.</small>
+    </div>
+  </div>
+  <div class="jump-row">
+    <button class="jump-btn" type="button" data-jump="common">← 공용 탭으로 돌아가기</button>
+    <button class="jump-btn teal" type="button" data-jump="wooju">우주님용 탭 보기 →</button>
+  </div>
+</section>
+
+<!-- 우주님용 탭 -->
+<section class="mod" data-tracks="wooju">
+  <div class="mod-head">
+    <span class="tag teal">우주님용 · 시각화 · 편향 차단 · Eval · 하네스</span>
+    <h2>감각을 눈으로 보고, 기준을 채점표로 굳힌다</h2>
+    <p class="cap">W3 로그에서 직접 짚은 <strong>「저장 이유에 개인 우연이 섞이는 문제」</strong>와 W4에서 원했던 <strong>「위키 시각화 · 리서치 에이전트 진입」</strong>을 이번 주 다섯 실전으로 한 번에 연결합니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 156" role="img" aria-label="실전 1 편향 차단 양식으로 위키 20페이지 돌파, 실전 2 Obsidian 그래프 뷰와 자동 집계 스크립트로 시각화 2종 구축, 실전 3 my-rules와 8건 정답 셋 Eval, 실전 4 수동 대 Claude 리서치 비교와 기획 1장, 실전 5 하네스 1건 시험과 회고">
+        <defs><marker id="mdt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah teal" d="M0 0L10 5L0 10z"/></marker></defs>
+        <line class="ln teal" x1="184" y1="68" x2="202" y2="68" marker-end="url(#mdt)"/>
+        <line class="ln teal" x1="374" y1="68" x2="392" y2="68" marker-end="url(#mdt)"/>
+        <line class="ln teal" x1="564" y1="68" x2="582" y2="68" marker-end="url(#mdt)"/>
+        <line class="ln teal" x1="754" y1="68" x2="772" y2="68" marker-end="url(#mdt)"/>
+        <g text-anchor="middle">
+          <rect class="bx" x="16" y="24" width="168" height="92" rx="8"/>
+          <text class="lane" x="100" y="46">실전 1 · 축적</text>
+          <text class="t" x="100" y="68">4칸 메모 · 20쪽 이상</text>
+          <text class="s" x="100" y="88">취향 거리 · 우연 구분</text>
+          <text class="s" x="100" y="104">스크랩 8~10건 추가</text>
+
+          <rect class="bx tealb" x="206" y="24" width="168" height="92" rx="8"/>
+          <text class="tl-t" x="290" y="46">실전 2 · 시각화</text>
+          <text class="t" x="290" y="68">연결 지도 + 빈도</text>
+          <text class="s" x="290" y="88">Obsidian 그래프 뷰</text>
+          <text class="s" x="290" y="104">자동 집계 스크립트</text>
+
+          <rect class="bx hotb" x="396" y="24" width="168" height="92" rx="8"/>
+          <text class="hot-t" x="480" y="46">실전 3 · Eval</text>
+          <text class="t" x="480" y="68">규칙 + 8건 채점</text>
+          <text class="s" x="480" y="88">my-rules.md 5~7개</text>
+          <text class="s" x="480" y="104">4칸 출력 일치율 측정</text>
+
+          <rect class="bx" x="586" y="24" width="168" height="92" rx="8"/>
+          <text class="lane" x="670" y="46">실전 4 · 비교</text>
+          <text class="t" x="670" y="68">리서치 + 기획 1장</text>
+          <text class="s" x="670" y="88">수동 vs Claude 비교</text>
+          <text class="s" x="670" y="104">「아님」 3곳 수정</text>
+
+          <rect class="bx blueb" x="776" y="24" width="168" height="92" rx="8"/>
+          <text class="b-t" x="860" y="46">실전 5 · 하네스</text>
+          <text class="t" x="860" y="68">스킬 1건 + 회고</text>
+          <text class="s" x="860" y="88">harness 설치·실행</text>
+          <text class="s" x="860" y="104">Eval 채점 후 evolve</text>
+        </g>
+        <text class="s" x="16" y="144">핵심: 내가 직접 찾고 채점해 본 기준(실전 1~4)을 손에 쥔 상태에서 실전 5 하네스를 올려야 AI에게 끌려가지 않습니다.</text>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid2">
+    <div class="cell teal">
+      <span>저장 이유 편향 차단 · 4칸 메모</span>
+      <b>「미역국 효과」를 구조로 가른다</b>
+      <small>저장 이유를 쓸 때 ① 본 것(사실) ② 저장 이유(원문) ③ 내 취향과의 거리(가까움/중간/멈) ④ 개인 우연 여부(내 상황 때문인가, 밖에서도 반복되는가)를 나눠 적으면 개인적 우연과 진짜 신호가 분리됩니다.</small>
+    </div>
+    <div class="cell hot">
+      <span>결정론적 위키 점검 스크립트</span>
+      <b>빈도와 누락을 코드로 바로 본다</b>
+      <small>Claude Code에게 <code>scripts/wiki_stats.py</code>를 만들게 해 상위 카테고리·자주 등장하는 키워드 상위 10개·링크 0개인 고립 페이지·날짜 누락 페이지를 1초 만에 표로 출력합니다.</small>
+    </div>
+  </div>
+  <div class="jump-row">
+    <button class="jump-btn" type="button" data-jump="common">← 공용 탭으로 돌아가기</button>
+    <button class="jump-btn blue" type="button" data-jump="donggyun">동균님용 탭 보기 →</button>
+  </div>
+</section>
+
+<footer class="src">
+  <span>AI Agent 스터디 · W5 읽을거리 (커리큘럼 W5 「사람이 확인하는 구조」 + Eval · 결정론적 규칙화 · revfactory/harness)</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  const gates = {
+    high: {
+      kv: [
+        ['판정', '<span class="badge ok">통과 · 답변 제시</span>'],
+        ['근거', 'PNM 2050 127쪽(순환경제), 129쪽(2차 물질 회수)'],
+        ['확신도', '높음 (근거 2건 일치, 수치 충돌 없음)']
+      ],
+      cls: 'ok',
+      title: '자동 통과 → 참고용으로 제시',
+      desc: '근거 파일과 쪽 번호가 확인되었고 결정론적 검증(숫자·형식)도 통과했습니다. 사람은 요약만 훑고 빠르게 넘어갈 수 있습니다.'
+    },
+    low: {
+      kv: [
+        ['판정', '<span class="badge warn">보류 · 사람 확인 필요</span>'],
+        ['근거', 'USGS 표 54만 t (2024) vs PNM 본문 184만 t (신고 포함)'],
+        ['확신도', '낮음 (같은 항목에 출처별 수치가 3배 이상 차이)']
+      ],
+      cls: 'warn',
+      title: '멈춤 → 사람이 기준 선택',
+      desc: 'AI가 임의로 숫자 하나만 골라 답하지 않고 두 수치를 기준과 함께 나란히 보여 준 뒤 멈춥니다. 어떤 기준을 쓸지 사람이 결정합니다.'
+    },
+    none: {
+      kv: [
+        ['판정', '<span class="badge stop">확인 안 됨 · 답변 중단</span>'],
+        ['근거', '보유 문서 10건 및 위키 전체에서 관련 기록 없음'],
+        ['확신도', '없음 (근거 0건)']
+      ],
+      cls: 'stop',
+      title: '지어내기 차단 → 「확인 안 됨」 고정',
+      desc: '자료에 없는 내용을 그럴듯하게 채워 넣지 않고 즉시 중단합니다. 함정 문항 테스트에서 반드시 이 분기가 나와야 합격입니다.'
+    }
+  };
+
+  const kvEl = document.getElementById('gateKv');
+  const actEl = document.getElementById('gateAction');
+  const gTabs = document.querySelectorAll('.tab[data-gate]');
+
+  function renderGate(k){
+    const g = gates[k];
+    kvEl.innerHTML = g.kv.map(([d,v]) => `<dt>${d}</dt><dd>${v}</dd>`).join('');
+    actEl.className = 'gate-action ' + g.cls;
+    actEl.innerHTML = `<b>${g.title}</b><small>${g.desc}</small>`;
+    gTabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.gate === k)));
+  }
+  gTabs.forEach(t => t.addEventListener('click', () => renderGate(t.dataset.gate)));
+  renderGate('high');
+
+  const trackBtns = document.querySelectorAll('.track-btn');
+  const sections = document.querySelectorAll('section.mod[data-tracks]');
+  const validTabs = new Set(['common', 'donggyun', 'wooju']);
+
+  function setTrack(tabKey, scrollTop){
+    const key = validTabs.has(tabKey) ? tabKey : 'common';
+    trackBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === key)));
+    sections.forEach(sec => {
+      const list = (sec.dataset.tracks || '').split(/\s+/);
+      sec.classList.toggle('is-hidden', !list.includes(key));
+    });
+    if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
+    if (scrollTop) {
+      const nav = document.querySelector('.track-nav');
+      if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  trackBtns.forEach(b => b.addEventListener('click', () => setTrack(b.dataset.tab, false)));
+  document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => setTrack(btn.dataset.jump, true)));
+  window.addEventListener('hashchange', () => setTrack(location.hash.replace('#', ''), false));
+  setTrack(location.hash.replace('#', '') || 'common', false);
+})();
+</script>
+</body>
+</html>
