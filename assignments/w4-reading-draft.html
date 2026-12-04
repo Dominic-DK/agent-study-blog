@@ -141,6 +141,20 @@ tbody th{font-weight:600;white-space:nowrap}
 .notice{border:2px solid var(--hot);border-radius:8px;background:var(--hot-bg);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .notice b{font-family:var(--display);color:var(--hot);font-size:1.05rem}
 .notice p{font-size:.92rem}
+
+/* 심화 접힘 섹션 */
+.deep-list{display:flex;flex-direction:column;gap:12px}
+details.deep{border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden;transition:border-color .15s}
+details.deep[open]{border-color:var(--ink)}
+details.deep summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:600;user-select:none}
+details.deep summary::-webkit-details-marker{display:none}
+details.deep summary::after{content:"+";margin-left:auto;font-family:var(--mono);font-size:1.15rem;color:var(--muted);line-height:1;width:24px;text-align:center}
+details.deep[open] summary::after{content:"−";color:var(--hot)}
+details.deep summary .d-num{font-size:.74rem;font-weight:600;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:0 8px;line-height:1.7;white-space:nowrap}
+details.deep summary .d-title{font-family:var(--display);font-size:1.04rem;line-height:1.35}
+details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
+.deep-body{padding:4px 16px 18px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:14px}
+
 .src{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
 
 @media (max-width:800px){
@@ -571,6 +585,183 @@ tbody th{font-weight:600;white-space:nowrap}
       <b>외부 매니저 · 이력</b>
       <small>에이전트가 목표에서 벗어나지 않는지 바깥에서 감시하고, 과거 이력에서 필요한 맥락을 다시 불러옵니다.</small>
     </div>
+  </div>
+</section>
+
+<!-- 6.5 심화 · 뚜껑 열어 보기 (선택) -->
+<section class="mod">
+  <div class="mod-head">
+    <span class="tag blue">더 깊이 보기 · 선택</span>
+    <h2>궁금할 때만 펼쳐 보세요 — 도구 뚜껑 열어 보기</h2>
+    <p class="cap">사용하고 있는 도구가 안에서 어떻게 움직이는지 모르면 막연히 무섭고 끌려가는 기분이 듭니다. <strong>부담될 때는 닫아 두고, 원리가 궁금한 항목만 눌러서 열어 보세요.</strong></p>
+  </div>
+
+  <div class="deep-list">
+
+    <!-- 심화 1: Claude Code -->
+    <details class="deep">
+      <summary>
+        <span class="d-num">심화 ①</span>
+        <div>
+          <div class="d-title">Claude Code 뚜껑 열기 — 채팅창과 무엇이 다른가</div>
+          <div class="d-sub">내 컴퓨터 폴더에서 실제로 실행되는 네 가지 도구와 승인 장치</div>
+        </div>
+      </summary>
+      <div class="deep-body">
+        <figure>
+          <div class="scroll">
+            <svg class="wide" viewBox="0 0 920 206" role="img" aria-label="사람이 지시하면 Claude가 생각한 뒤 읽기, 찾기, 수정, 실행 네 가지 손으로 폴더를 다루며, 수정과 실행 전에는 사람의 승인을 거친다">
+              <defs>
+                <marker id="md1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+                <marker id="md1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah hot" d="M0 0L10 5L0 10z"/></marker>
+              </defs>
+              <line class="ln" x1="146" y1="104" x2="188" y2="104" marker-end="url(#md1)"/>
+              <line class="ln" x1="336" y1="104" x2="378" y2="104" marker-end="url(#md1)"/>
+              <line class="ln" x1="652" y1="104" x2="720" y2="104" marker-end="url(#md1)"/>
+              <line class="ln hot" x1="515" y1="184" x2="515" y2="160" marker-end="url(#md1h)"/>
+
+              <g text-anchor="middle">
+                <rect class="bx" x="16" y="72" width="130" height="64" rx="8"/>
+                <text class="t" x="81" y="100">사람의 지시</text>
+                <text class="s" x="81" y="120">목표 · 규칙 전달</text>
+
+                <rect class="bx blueb" x="192" y="72" width="144" height="64" rx="8"/>
+                <text class="t" x="264" y="100">Claude 모델</text>
+                <text class="s" x="264" y="120">다음 행동 결정</text>
+
+                <!-- 4가지 손 묶음 -->
+                <rect class="bx zone" x="382" y="20" width="270" height="140" rx="8"/>
+                <text class="lane" x="517" y="40">실제로 사용하는 네 가지 손</text>
+                <rect class="bx" x="398" y="52" width="112" height="42" rx="6"/><text class="t" x="454" y="70">읽기</text><text class="s" x="454" y="86">Read</text>
+                <rect class="bx" x="524" y="52" width="112" height="42" rx="6"/><text class="t" x="580" y="70">찾기</text><text class="s" x="580" y="86">Glob · Grep</text>
+                <rect class="bx hotb" x="398" y="104" width="112" height="42" rx="6"/><text class="hot-t" x="454" y="122">수정 · 작성</text><text class="s" x="454" y="138">Edit · Write</text>
+                <rect class="bx hotb" x="524" y="104" width="112" height="42" rx="6"/><text class="hot-t" x="580" y="122">명령 실행</text><text class="s" x="580" y="138">Bash</text>
+
+                <rect class="bx" x="724" y="64" width="180" height="80" rx="8"/>
+                <text class="t" x="814" y="96">내 프로젝트 폴더</text>
+                <text class="s" x="814" y="116">raw/ · wiki/ · 코드</text>
+                <text class="s" x="814" y="132">열어 둔 폴더 안에서만 작업</text>
+
+                <text class="hot-t" x="515" y="198">수정 · 실행은 사람이 승인하거나 지시한 범위 안에서만 동작</text>
+              </g>
+            </svg>
+          </div>
+        </figure>
+        <div class="grid3">
+          <div class="cell"><span>정체</span><b>마법이 아니라 네 가지 도구</b><small>일반 채팅창은 글만 주고받지만, Claude Code는 파일을 읽고·찾고·고치고·명령을 실행하는 네 가지 손을 차례로 호출할 뿐입니다.</small></div>
+          <div class="cell"><span>안전 범위</span><b>열어 둔 폴더 안에서만 움직임</b><small>컴퓨터 전체를 임의로 탐색하지 않고, 내가 지정한 작업 폴더와 허락한 도구 범위 안에서만 일합니다.</small></div>
+          <div class="cell hot"><span>통제 방법</span><b>「먼저 보여 주고 멈춰 줘」</b><small>파일을 바꾸기 전에 계획이나 수정안을 먼저 확인하겠다고 한 줄만 적어 두면, 내가 검토하고 승인한 내용만 반영됩니다.</small></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 심화 2: LLM Wiki 배경 -->
+    <details class="deep">
+      <summary>
+        <span class="d-num">심화 ②</span>
+        <div>
+          <div class="d-title">LLM Wiki는 왜 평범한 마크다운(.md) 폴더인가</div>
+          <div class="d-sub">전용 앱이나 데이터베이스 대신 일반 텍스트 파일과 목차를 고르는 이유</div>
+        </div>
+      </summary>
+      <div class="deep-body">
+        <figure>
+          <div class="scroll">
+            <svg class="wide" viewBox="0 0 920 184" role="img" aria-label="닫힌 전용 앱은 내보내기와 AI 연동이 제한되지만, 일반 마크다운 폴더는 Claude Code, Obsidian, Git, 미래의 새 모델까지 어디서나 그대로 열어 활용할 수 있다">
+              <defs><marker id="md2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah teal" d="M0 0L10 5L0 10z"/></marker></defs>
+              <!-- 왼쪽 닫힌 앱 -->
+              <rect class="bx" x="16" y="18" width="256" height="148" rx="8"/>
+              <text class="lane" x="36" y="44">닫힌 전용 앱 · 서비스</text>
+              <text class="s" x="36" y="72">· 앱 고유의 형식으로 저장됨</text>
+              <text class="s" x="36" y="96">· AI가 직접 읽고 고치기 번거로움</text>
+              <text class="s" x="36" y="120">· 서비스가 바뀌면 자료 이전이 어려움</text>
+              <text class="a-t" x="36" y="148">→ 자료가 특정 도구 안에 갇힘</text>
+
+              <!-- 오른쪽 열린 마크다운 폴더 -->
+              <rect class="bx tealb" x="312" y="18" width="236" height="148" rx="8"/>
+              <text class="tl-t" x="332" y="44">LLM Wiki 마크다운 폴더</text>
+              <text class="t" x="332" y="72">CLAUDE.md · index.md</text>
+              <text class="s" x="332" y="94">raw/ (원본 메모)</text>
+              <text class="s" x="332" y="114">wiki/ (주제별 페이지 · 링크)</text>
+              <text class="tl-t" x="332" y="148">→ 평범한 텍스트 파일 그대로 보관</text>
+
+              <line class="ln teal" x1="548" y1="52" x2="624" y2="42" marker-end="url(#md2)"/>
+              <line class="ln teal" x1="548" y1="92" x2="624" y2="92" marker-end="url(#md2)"/>
+              <line class="ln teal" x1="548" y1="132" x2="624" y2="142" marker-end="url(#md2)"/>
+
+              <g text-anchor="middle">
+                <rect class="bx" x="628" y="18" width="276" height="42" rx="6"/><text class="t" x="766" y="44">Claude Code · 다른 AI 모델 즉시 연결</text>
+                <rect class="bx" x="628" y="71" width="276" height="42" rx="6"/><text class="t" x="766" y="97">Obsidian 등 시각화 도구로 바로 열기</text>
+                <rect class="bx" x="628" y="124" width="276" height="42" rx="6"/><text class="t" x="766" y="150">Git으로 변경 이력 보존 · 언제든 복원</text>
+              </g>
+            </svg>
+          </div>
+        </figure>
+        <div class="grid3">
+          <div class="cell teal"><span>AI 친화 형식</span><b>가장 정확하고 저렴하게 읽는다</b><small>마크다운(<code>.md</code>)은 제목·목록·링크 구조가 단순해, AI가 별도 변환 없이도 문맥을 정확히 파악하고 필요한 줄만 깔끔하게 수정합니다.</small></div>
+          <div class="cell"><span>지식 주권</span><b>모델이 바뀌어도 내 자료는 남는다</b><small>내년엔 더 좋은 AI 모델이 나올 수 있습니다. 폴더에 정리해 두면 새 도구가 나와도 자료를 옮길 필요 없이 그대로 연결합니다.</small></div>
+          <div class="cell"><span>기록과 되돌리기</span><b>실수해도 복원할 수 있다</b><small>Git과 함께 사용하면 AI가 잘못 고친 페이지도 클릭이나 명령 한 번으로 이전 상태로 되돌릴 수 있어, 작업에 대한 두려움이 크게 줄어듭니다.</small></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 심화 3: Hook & 드리밍 -->
+    <details class="deep">
+      <summary>
+        <span class="d-num">심화 ③</span>
+        <div>
+          <div class="d-title">Hook과 드리밍(Dreaming)은 실제로 어떻게 돌아가나</div>
+          <div class="d-sub">작업 중 자동으로 잡아 주는 안전벨트(Hook)와, 쉬는 사이 기록을 정리해 두는 드리밍</div>
+        </div>
+      </summary>
+      <div class="deep-body">
+        <figure>
+          <div class="scroll">
+            <svg class="wide" viewBox="0 0 920 228" role="img" aria-label="낮에는 작업 중 파일 저장이나 대화 종료 시점에 Hook이 자동 실행되어 규칙 위반을 점검하고, 밤이나 쉬는 사이에는 드리밍이 쌓인 메모를 다시 훑어 중복 정리와 연결 제안을 초안으로 남겨 두며, 다음 날 사람이 채택하거나 거부한다">
+              <defs>
+                <marker id="md3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+                <marker id="md3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah hot" d="M0 0L10 5L0 10z"/></marker>
+              </defs>
+              <!-- 상단: 낮 · Hook -->
+              <text class="lane" x="16" y="24">낮 · 작업 중 (Hook — 실시간 안전벨트)</text>
+              <line class="ln" x1="216" y1="64" x2="266" y2="64" marker-end="url(#md3)"/>
+              <line class="ln" x1="516" y1="64" x2="566" y2="64" marker-end="url(#md3)"/>
+              <g text-anchor="middle">
+                <rect class="bx" x="16" y="36" width="200" height="56" rx="6"/><text class="t" x="116" y="60">사건 발생</text><text class="s" x="116" y="79">파일 저장 · 대화 종료 직전</text>
+                <rect class="bx blueb" x="270" y="36" width="246" height="56" rx="6"/><text class="b-t" x="393" y="60">Hook 자동 실행</text><text class="s" x="393" y="79">날짜 누락 · 규칙 위반 · 원문 변경 점검</text>
+                <rect class="bx" x="570" y="36" width="334" height="56" rx="6"/><text class="t" x="737" y="60">즉시 알림 또는 보완 요청</text><text class="s" x="737" y="79">사람이 일일이 외워 검사하지 않아도 기준 유지</text>
+              </g>
+
+              <!-- 하단: 밤 · 드리밍 -->
+              <text class="tl-t" x="16" y="130">밤 · 쉬는 사이 (드리밍 — 기억 정리 제안)</text>
+              <line class="ln" x1="216" y1="170" x2="266" y2="170" marker-end="url(#md3)"/>
+              <line class="ln" x1="516" y1="170" x2="566" y2="170" marker-end="url(#md3)"/>
+              <line class="ln hot" x1="744" y1="170" x2="778" y2="170" marker-end="url(#md3h)"/>
+              <g text-anchor="middle">
+                <rect class="bx" x="16" y="142" width="200" height="56" rx="6"/><text class="t" x="116" y="166">쌓인 낮의 기록</text><text class="s" x="116" y="185">스크랩 · 메모 · 대화 로그</text>
+                <rect class="bx tealb" x="270" y="142" width="246" height="56" rx="6"/><text class="tl-t" x="393" y="166">드리밍 정리 실행</text><text class="s" x="393" y="185">중복 통합 후보 · 새 연결 · 질문 도출</text>
+                <rect class="bx" x="570" y="142" width="174" height="56" rx="6"/><text class="t" x="657" y="166">정리 제안서 보관</text><text class="s" x="657" y="185">원본은 덮어쓰지 않음</text>
+                <rect class="bx hotb" x="782" y="142" width="122" height="56" rx="6"/><text class="hot-t" x="843" y="166">사람 확인</text><text class="s" x="843" y="185">채택 · 거부</text>
+              </g>
+              <text class="s" x="16" y="220">핵심: Hook도 드리밍도 사람을 대신해 최종 결정을 내리지 않습니다. 번거로운 확인과 초안 정리를 맡고, 결정권은 사람에게 남깁니다.</text>
+            </svg>
+          </div>
+        </figure>
+        <div class="grid2">
+          <div class="cell blue">
+            <span>Hook (훅)</span>
+            <b>매번 챙기기 번거로운 규칙을 자동 점검</b>
+            <small>「메모에 날짜를 빠뜨리지 않기」「저장 이유 원문을 수정하지 않기」처럼 사람이 매번 눈으로 확인하기 귀찮은 규칙을, 저장이나 종료 시점에 자동으로 검사하게 걸어 두는 장치입니다.</small>
+          </div>
+          <div class="cell teal">
+            <span>드리밍 (Dreaming)</span>
+            <b>잠든 뇌처럼 흩어진 기억을 연결해 제안</b>
+            <small>사람의 뇌가 수면 중에 낮의 단기 기억을 정리해 장기 기억으로 연결하듯, 쌓인 기록을 주기적으로 AI가 다시 읽고 「이 두 메모가 비슷합니다」「이 주제는 따로 페이지를 나눌 만합니다」 같은 제안서를 만들어 둡니다. 다음 날 사람이 보고 골라 반영합니다.</small>
+          </div>
+        </div>
+      </div>
+    </details>
+
   </div>
 </section>
 
