@@ -150,10 +150,12 @@ tbody th{font-weight:600;white-space:nowrap}
 .notice{border:1.5px solid var(--amber);border-radius:8px;background:var(--amber-bg);padding:12px 15px;font-size:.88rem;line-height:1.55}
 .notice b{color:var(--amber);font-family:var(--display)}
 pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);border:1px solid var(--line);font-family:var(--mono);font-size:.79rem;line-height:1.55;overflow-x:auto;white-space:pre;color:var(--ink)}
-.jump-row{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}
-.jump-btn{background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 14px;font-size:.88rem;font-weight:600}
+.jump-row{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px;align-items:center}
+.jump-btn{background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 14px;font-size:.88rem;font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
 .jump-btn.blue{border-color:var(--blue);color:var(--blue)}
 .jump-btn.teal{border-color:var(--teal);color:var(--teal)}
+.jump-btn.solid{background:var(--hot);border-color:var(--hot);color:#fff}
+.stamp-card .cta{display:block;margin-top:8px;text-align:center;background:var(--hot);color:#fff;text-decoration:none;border-radius:6px;padding:6px 10px;font-weight:600;font-size:.84rem}
 .src{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
 
 @media (max-width:800px){
@@ -177,6 +179,7 @@ pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);
     <div><span>기간</span><b>12/7 ~ 12/13</b></div>
     <div><span>핵심 주제</span><b>Eval · 규칙 · 하네스</b></div>
     <div><span>최종 발표</span><b class="hot">W6 (~12/20)</b></div>
+    <a class="cta" href="https://dominic-dk.github.io/agent-study-blog/assignments/W5-draft/">W5 과제 페이지 바로가기 →</a>
   </div>
 </header>
 
@@ -186,12 +189,12 @@ pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);
     <small>Eval · 사람 확인 구조 · 결정론적 규칙 · 하네스 · W6 준비</small>
   </button>
   <button class="track-btn" type="button" role="tab" data-tab="donggyun" aria-selected="false">
-    <span class="tb-top"><b>동균님용</b><span class="tb-cnt">RAG · SSOT</span></span>
-    <small>전처리·후처리 반복 루프 · 결정론적 숫자 검증 · SSOT</small>
+    <span class="tb-top"><b>동균님용</b><span class="tb-cnt">4절</span></span>
+    <small>측정 1→4 루프 · 전처리/하이브리드 · 숫자 검증기 · SSOT/하네스</small>
   </button>
   <button class="track-btn" type="button" role="tab" data-tab="wooju" aria-selected="false">
-    <span class="tb-top"><b>우주님용</b><span class="tb-cnt">시각화 · Eval</span></span>
-    <small>저장 이유 편향 차단 · 위키 시각화 · 8건 Eval · 리서치 비교</small>
+    <span class="tb-top"><b>우주님용</b><span class="tb-cnt">4절</span></span>
+    <small>편향 차단 4칸 · 시각화 2종 · 8건 Eval/기획 · critic-loop/하네스</small>
   </button>
 </nav>
 
@@ -413,17 +416,20 @@ A3: 실행 3단계 + 피로감 반론 추가 — plan-final.md:33
     <div class="cell hot"><span>④ 한계 · 다음</span><b>남은 과제</b><small>아직 자동화 못 한 부분과 다음에 고칠 1순위</small></div>
   </div>
   <div class="jump-row">
-    <button class="jump-btn blue" type="button" data-jump="donggyun">동균님용 전략 보기 →</button>
-    <button class="jump-btn teal" type="button" data-jump="wooju">우주님용 전략 보기 →</button>
+    <a class="jump-btn solid" href="https://dominic-dk.github.io/agent-study-blog/assignments/W5-draft/">W5 과제 페이지 열기 →</a>
+    <button class="jump-btn blue" type="button" data-jump="donggyun">동균님용 전략 (4절) →</button>
+    <button class="jump-btn teal" type="button" data-jump="wooju">우주님용 전략 (4절) →</button>
   </div>
 </section>
 
-<!-- 동균님용 탭 -->
+<!-- ==================== 동균님용 탭 (4절) ==================== -->
+
+<!-- 동균 1: 측정 1→4 루프 -->
 <section class="mod" data-tracks="donggyun">
   <div class="mod-head">
-    <span class="tag blue">동균님용 · RAG 후속 개선 루프</span>
+    <span class="tag blue">동균 ① · 개선 루프</span>
     <h2>측정 1에서 측정 4까지: 한 번에 하나씩 바꾸고 기록한다</h2>
-    <p class="cap">W3 진행 로그에서 직접 도출한 세 가지 다음 할 일(검색 로그 · 숫자 검증 · 하이브리드)이 이번 주 W5의 뼈대입니다. 여기에 <strong>리랭킹 · 13문항 SSOT 평가표 · 하네스 1건 실전</strong>까지 연결합니다.</p>
+    <p class="cap">RAG는 구축이 끝이 아닙니다. W3 진행 로그에서 직접 도출한 세 과제(검색 로그 · 숫자 검증 · 하이브리드)에 <strong>리랭킹 · 함정 3문항 · <code>docs/eval-ssot.md</code> · 하네스 실전</strong>까지 이번 주 한 바퀴 완주합니다.</p>
   </div>
 
   <figure>
@@ -463,35 +469,129 @@ A3: 실행 3단계 + 피로감 반론 추가 — plan-final.md:33
     </div>
   </figure>
 
+  <div class="grid3">
+    <div class="cell"><span>실패 원인 ① 전처리</span><b>문서 조각 자체가 깨진 경우</b><small>표의 행과 열이 분리되어 숫자만 남았거나, 어느 광물·어느 연도 수치인지 조각 안에 정보가 빠져 있습니다.</small></div>
+    <div class="cell blue"><span>실패 원인 ② 검색</span><b>정답 조각이 상위 K에 못 든 경우</b><small>뜻이 비슷한 서론 문장이 1위를 차지하고, 정확한 용어(「도시 광업」)나 표 카드가 10위 밖으로 밀렸습니다.</small></div>
+    <div class="cell hot"><span>실패 원인 ③ 후처리</span><b>카드는 왔는데 답이 틀린 경우</b><small>W3 1번 리튬처럼 검색 카드에 184만 t과 54만 t이 모두 들어 있었는데 LLM이 하나만 적거나, 근거 없이 지어냈습니다.</small></div>
+  </div>
+</section>
+
+<!-- 동균 2: 전처리 + 하이브리드 + 리랭킹 -->
+<section class="mod" data-tracks="donggyun">
+  <div class="mod-head">
+    <span class="tag blue">동균 ② · 전처리와 검색 고도화</span>
+    <h2>표 문맥 헤더 + 하이브리드 검색 + 리랭킹 구조</h2>
+    <p class="cap">임베딩 모델 크기(<code>small</code> vs <code>large</code>)만 바꿔서는 표 오탐과 고유명사 누락을 동시에 풀 수 없습니다. <strong>조각에 맥락을 붙이고, 키워드와 벡터를 함께 찾은 뒤, 리랭커로 다시 줄 세웁니다.</strong></p>
+  </div>
+
   <div class="grid2">
-    <div class="cell blue">
-      <span>결정론적 숫자 검증기란</span>
-      <b>W3 1번 리튬 오답을 코드로 막는다</b>
-      <small>W3에서 RAG가 받은 카드에 184만 t과 54만 t이 모두 있었는데 하나만 답했습니다. 답변 생성 뒤 정규식·코드로 「검색 카드에 있는 핵심 수치 후보가 답변에 누락되지 않았는지, 복수 수치가 기준과 함께 표기됐는지」를 자동 확인해 경고합니다.</small>
-    </div>
     <div class="cell">
-      <span>SSOT 자료화 연결</span>
-      <b><code>docs/eval-ssot.md</code>를 단일 기준으로</b>
-      <small>관심 보이신 SSOT와 LLM Wiki 개념을 바로 적용합니다. 평가 질문, 채점 규칙, 측정 1~4 이력, 실패 원인 분석을 한 기준 문서에 두고, 하네스와 에이전트가 항상 이 문서를 읽고 일하게 연결합니다.</small>
+      <span>전처리 개선 예시 · 표 문맥 헤더</span>
+      <b>숫자만 남은 표 조각에 이름표를 붙인다</b>
+      <pre class="codebox"># 고치기 전 (표가 잘려 다른 광물 표와 좌표가 뭉침)
+| 2022 | 2023 | 2024 |
+| 470,000 | 510,000 | 540,000 |
+
+# 고친 뒤 (재색인 시 청크 맨 앞에 문맥 헤더 추가)
+[문서: USGS MCS 2025 | 쪽: p.123 | 광물: 브라질 리튬(Lithium) | 항목: 매장량(Reserves) | 단위: 톤(t)]
+| 2022 | 2023 | 2024 |
+| 470,000 | 510,000 | 540,000 |</pre>
+    </div>
+    <div class="cell blue">
+      <span>하이브리드(RRF) + 리랭킹 2단계</span>
+      <b>1차는 넓게, 2차는 정밀하게</b>
+      <pre class="codebox">질문 입력
+ ├── 벡터 검색 (small 임베딩)  → 상위 15건 (뜻이 비슷한 후보)
+ └── 키워드 검색 (BM25 / FTS) → 상위 15건 (「도시 광업」·조문 일치)
+        │
+        ▼  RRF 순위 합산 (중복 제거 → 통합 후보 15~20건)
+        ▼  리랭커 재채점 (질문과 후보 본문을 나란히 읽고 재정렬)
+        ▼  최종 상위 5~8건만 답변 모델에 전달</pre>
     </div>
   </div>
+</section>
+
+<!-- 동균 3: 결정론적 검증기 + 3칸 출력 -->
+<section class="mod" data-tracks="donggyun">
+  <div class="mod-head">
+    <span class="tag hot">동균 ③ · 결정론적 후처리 검증기</span>
+    <h2>숫자 누락과 지어내기를 코드로 막는다</h2>
+    <p class="cap">프롬프트에 「숫자를 빠뜨리지 마」라고 적어 두는 것만으로는 재발합니다. 답변 생성 직후 <strong>짧은 검증 코드가 검색 카드와 답변을 대조</strong>해 통과·보류·중단을 가릅니다.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="cell hot">
+      <span>코드 검증 규칙 3가지 (결정론적)</span>
+      <b>LLM 답변 뒤에서 무조건 실행되는 체크</b>
+      <small>1. <strong>근거 0건 차단</strong>: 리랭킹 최고 점수가 기준치 미만이거나 통과 카드가 0건이면 LLM 답변을 버리고 <code>확인 안 됨</code> 강제 반환.<br><br>2. <strong>출처 표기 검사</strong>: 답변 본문에 <code>[문서명, p.쪽]</code> 형식 인용이 1개도 없으면 실패 처리.<br><br>3. <strong>숫자 대조 검사</strong>: 검색 카드에 서로 다른 핵심 수치(예: 54만 t, 184만 t)가 있는데 답변에 1개만 나왔거나, 카드에 없는 숫자가 등장하면 확신도를 <code>낮음(사람 확인 필요)</code>으로 강등.</small>
+    </div>
+    <div class="cell">
+      <span>목표 응답 형식 · 3칸 출력 예시 (1번 리튬)</span>
+      <b>사람이 5초 안에 검수할 수 있는 구조</b>
+      <pre class="codebox">{
+  "verdict": "사람 확인 필요 (출처별 기준 상이)",
+  "answer": "USGS 2025 기준 54만 t(p.123), PNM 2050 기준 184만 t(기업 신고 130만 t 포함, p.51)으로 집계 기준에 따라 다릅니다.",
+  "evidence": [
+    {"doc": "USGS MCS 2025", "page": 123, "value": "540,000 t"},
+    {"doc": "PNM 2050", "page": 51, "value": "1,840,000 t"}
+  ],
+  "confidence": "낮음 — 복수 수치 존재, 투자 기준 선택 필요",
+  "search_log": {"queries": ["브라질 리튬 매장량"], "calls": 1, "top_k": 6}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 동균 4: SSOT + reference-bench + 하네스 -->
+<section class="mod" data-tracks="donggyun">
+  <div class="mod-head">
+    <span class="tag blue">동균 ④ · SSOT · critic-loop · 하네스 실전</span>
+    <h2>평가표를 SSOT로 봉인하고, 하네스 1건을 회고한다</h2>
+    <p class="cap">관심 보이신 <strong>SSOT와 개발 에이전트</strong>를 이번 주 저장소에 직접 붙입니다. <code>docs/eval-ssot.md</code>를 단일 기준으로 두고, <code>reference-bench</code>로 합격선을 봉인한 뒤 <code>revfactory/harness</code>로 개선 이슈 1건을 돌려 봅니다.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="cell">
+      <span>실전 5 샘플 · reference-bench + Tier 1 (비용 0원)</span>
+      <b>측정 2 → 3 → 4를 종료 코드로 KEEP/REVERT</b>
+      <pre class="codebox"># 1) 합격선 봉인 (A1 검색형, A2 숫자, A3 심화, A4 함정)
+bench-init.sh .bench/rag-w5 A1,A2,A3,A4 3 14
+
+# 2) 라운드별 근거 인용(anchors/R1.md) 작성 후 판정
+bench-log.sh .bench/rag-w5 R1 A2,A3 4,3,4,2 "전처리+하이브리드"
+# → 총합 9→13, 퇴행 없음 → exit 0 (KEEP)
+
+# 3) 저장소 선언-구현 불일치 0원 스캔
+critic-init.sh .critic/rag-hygiene D1,D2 0 0 0 --tiers 1
+critic-run.sh  .critic/rag-hygiene --target ./chainscout-ai</pre>
+    </div>
+    <div class="cell blue">
+      <span>실전 4 순서 · revfactory/harness + evolve</span>
+      <b>수동 1바퀴를 끝낸 뒤 하네스를 올린다</b>
+      <small>1. 실전 1~3에서 직접 돈 절차(이슈 → 수정 → 13문항 Eval → <code>eval-ssot.md</code> 갱신 → PR)를 5줄로 정리.<br>2. <code>revfactory/harness</code> 설치 후 <code>docs/eval-ssot.md</code>·검증기·<code>/issue-finish</code>를 설명하며 <code>하네스 구성해줘</code> 실행.<br>3. 생성된 스킬로 실제 개선 이슈 1건을 실행해 보고, 내 기준(13문항 실행·승인 시점 멈춤)으로 채점.<br>4. 아쉬운 점 2가지를 적어 <code>하네스 회고해줘</code>(<code>/harness:evolve</code>) 실행 후 변경 전후 기록.</small>
+    </div>
+  </div>
+
   <div class="jump-row">
-    <button class="jump-btn" type="button" data-jump="common">← 공용 탭으로 돌아가기</button>
+    <a class="jump-btn solid" href="https://dominic-dk.github.io/agent-study-blog/assignments/W5-draft/#donggyun">동균 W5 과제 전체 보기 →</a>
+    <button class="jump-btn" type="button" data-jump="common">← 공용 탭으로</button>
     <button class="jump-btn teal" type="button" data-jump="wooju">우주님용 탭 보기 →</button>
   </div>
 </section>
 
-<!-- 우주님용 탭 -->
+<!-- ==================== 우주님용 탭 (4절) ==================== -->
+
+<!-- 우주 1: 편향 차단 4칸 메모 -->
 <section class="mod" data-tracks="wooju">
   <div class="mod-head">
-    <span class="tag teal">우주님용 · 시각화 · 편향 차단 · Eval · 하네스</span>
-    <h2>감각을 눈으로 보고, 기준을 채점표로 굳힌다</h2>
-    <p class="cap">W3 로그에서 직접 짚은 <strong>「저장 이유에 개인 우연이 섞이는 문제」</strong>와 W4에서 원했던 <strong>「위키 시각화 · 리서치 에이전트 진입」</strong>을 이번 주 다섯 실전으로 한 번에 연결합니다.</p>
+    <span class="tag teal">우주 ① · 편향 차단과 20페이지 축적</span>
+    <h2>「미역국 효과」를 막는 4칸 메모 양식으로 20쪽을 채운다</h2>
+    <p class="cap">W3 로그에서 직접 짚은 약점(「오늘 미역국을 먹어서 미역 이슈가 눈에 들어온 것 같은 개인 우연」)은 의지가 아니라 <strong>양식으로 분리</strong>해야 막을 수 있습니다. 새 스크랩 8~10건(취향 거리 「멈」 2건 이상 포함)을 더해 위키를 20페이지 이상으로 키웁니다.</p>
   </div>
 
   <figure>
     <div class="scroll">
-      <svg class="wide" viewBox="0 0 960 156" role="img" aria-label="실전 1 편향 차단 양식으로 위키 20페이지 돌파, 실전 2 Obsidian 그래프 뷰와 자동 집계 스크립트로 시각화 2종 구축, 실전 3 my-rules와 8건 정답 셋 Eval, 실전 4 수동 대 Claude 리서치 비교와 기획 1장, 실전 5 하네스 1건 시험과 회고">
+      <svg class="wide" viewBox="0 0 960 156" role="img" aria-label="실전 1 편향 차단 4칸 메모로 위키 20페이지 돌파, 실전 2 Obsidian 그래프 뷰와 자동 집계 스크립트로 시각화 2종 구축, 실전 3 my-rules와 8건 Eval 채점, 실전 4 수동 대 Claude 리서치 비교와 기획 1장, 실전 5 하네스 1건 시험과 회고">
         <defs><marker id="mdt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah teal" d="M0 0L10 5L0 10z"/></marker></defs>
         <line class="ln teal" x1="184" y1="68" x2="202" y2="68" marker-end="url(#mdt)"/>
         <line class="ln teal" x1="374" y1="68" x2="392" y2="68" marker-end="url(#mdt)"/>
@@ -534,19 +634,127 @@ A3: 실행 3단계 + 피로감 반론 추가 — plan-final.md:33
   </figure>
 
   <div class="grid2">
-    <div class="cell teal">
-      <span>저장 이유 편향 차단 · 4칸 메모</span>
-      <b>「미역국 효과」를 구조로 가른다</b>
-      <small>저장 이유를 쓸 때 ① 본 것(사실) ② 저장 이유(원문) ③ 내 취향과의 거리(가까움/중간/멈) ④ 개인 우연 여부(내 상황 때문인가, 밖에서도 반복되는가)를 나눠 적으면 개인적 우연과 진짜 신호가 분리됩니다.</small>
+    <div class="cell">
+      <span>편향이 섞이기 쉬운 메모 (이전 방식)</span>
+      <b>사실 · 취향 · 우연이 한 문단에 섞임</b>
+      <pre class="codebox">오늘 인스타에서 미역국 밀키트 릴스가 떴다.
+요즘 건강한 한식이 유행인 것 같아서 저장했다.
+(→ 내가 점심에 미역국을 먹어서 눈에 띈 건지,
+   실제로 여러 채널에서 뜨는 건지 구분 불가)</pre>
     </div>
-    <div class="cell hot">
-      <span>결정론적 위키 점검 스크립트</span>
-      <b>빈도와 누락을 코드로 바로 본다</b>
-      <small>Claude Code에게 <code>scripts/wiki_stats.py</code>를 만들게 해 상위 카테고리·자주 등장하는 키워드 상위 10개·링크 0개인 고립 페이지·날짜 누락 페이지를 1초 만에 표로 출력합니다.</small>
+    <div class="cell teal">
+      <span>편향 차단 4칸 메모 (W5 방식)</span>
+      <b>취향 거리와 개인 우연을 칸으로 분리</b>
+      <pre class="codebox">① 본 것: 브레인롯 캐릭터 패러디 릴스 공유 33.8만 회 (2026-11)
+② 저장 이유(원문): 밈 자체는 내 취향이 아니지만 캐릭터별
+   세계관·스토리 댓글이 폭발하고 브랜드 광고까지 붙음
+③ 내 취향과의 거리: [✓] 멈
+④ 개인 우연 여부: [✓] 인스타·유튜브·클래스101 등 3곳 이상 반복</pre>
     </div>
   </div>
+</section>
+
+<!-- 우주 2: 시각화 2종 -->
+<section class="mod" data-tracks="wooju">
+  <div class="mod-head">
+    <span class="tag teal">우주 ② · 위키 시각화 2종</span>
+    <h2>연결 지도(Obsidian) + 빈도 자동 집계(<code>wiki_stats.py</code>)</h2>
+    <p class="cap">텍스트 폴더는 그대로 두고 <strong>눈으로 보는 창 두 개</strong>만 연결합니다. 하나는 페이지끼리의 연결 지도, 다른 하나는 카테고리와 키워드 빈도를 1초 만에 집계해 주는 결정론적 스크립트입니다.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="cell teal">
+      <span>시각화 ① · Obsidian 그래프 뷰 (5분 세팅)</span>
+      <b>파일을 옮기지 않고 기존 폴더를 바로 연다</b>
+      <small>1. <a href="https://obsidian.md/" target="_blank" rel="noopener">Obsidian</a> 설치 → 「폴더를 보관함(Vault)으로 열기」 → <code>trend-agent/</code> 선택.<br>2. 왼쪽 아이콘에서 <strong>그래프 뷰(Graph View)</strong> 클릭.<br>3. 선이 가장 많이 모인 <strong>중심 허브 3개</strong>와 외딴섬처럼 떨어진 <strong>고립 페이지(링크 0개)</strong>를 찾아 3건 이상 연결.<br>4. 화면을 캡처해 기록으로 남기기.</small>
+    </div>
+    <div class="cell">
+      <span>시각화 ② · <code>scripts/wiki_stats.py</code> 출력 예시</span>
+      <b>상위 카테고리 · 빈도 · 누락을 코드로 자동 집계</b>
+      <pre class="codebox"># wiki/dashboard.md (자동 생성 예시)
+총 페이지: 22건 | 링크 0개 고립 페이지: 2건 | 날짜 누락: 1건
+
+[상위 카테고리별 건수]
+- 공간 · 경험    ██████████████ 9건 (41%)
+- 밈 · 스토리    ████████       5건 (23%)
+- F&B · 웰니스   ██████         4건 (18%)
+- 콘텐츠 · 광고  ██████         4건 (18%)
+
+[자주 등장하는 키워드 상위 5]
+1. 팝업(8)  2. 웨이팅(6)  3. 스토리(6)  4. 릴스(5)  5. 챌린지(4)
+
+[점검 필요]
+- 고립 페이지: wiki/성수-베이커리.md, wiki/미역-밀키트.md
+- 4칸 누락: raw/04-clip.md (④ 개인 우연 여부 비어 있음)</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 우주 3: 판단 규칙 + 8건 Eval + 「아님」 수정 -->
+<section class="mod" data-tracks="wooju">
+  <div class="mod-head">
+    <span class="tag hot">우주 ③ · 판단 기준 · 8건 Eval · 기획 「아님」</span>
+    <h2>내 정답을 먼저 쓰고, AI 초안에 「아님」을 3곳 이상 찍는다</h2>
+    <p class="cap">AI 답을 먼저 보면 내 기준이 흔들립니다. <strong>8건 Eval에서는 내 판정을 먼저 잠그고</strong>, 기획 1장에서는 <strong>내 심상(스칼라)보다 낮은 문장을 직접 「아님」으로 표시</strong>해 고칩니다.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="cell hot">
+      <span>실전 3 · 8건 정답 셋(Eval) 채점 절차</span>
+      <b>1차 일치율 → 규칙 수정 → 2차 재채점</b>
+      <small>1. <code>tacit/my-rules.md</code>에 내 판단 기준 5~7개를 먼저 정리.<br>2. <code>CLAUDE.md</code>에 <strong>4칸 출력(판정 · 근거 2건 이상 · 확신도 · 취향 거리)</strong>과 「근거 1건 이하·확신도 낮음 시 사람 확인 대기」 규칙 고정.<br>3. 유행 5건 + 비유행/우연 3건 = 8건의 <strong>내 정답을 먼저 작성</strong>한 뒤 Claude 판정과 비교.<br>4. 틀린 이유를 <code>my-rules.md</code>에 1회 반영해 2차 일치율이 오르는지 확인.</small>
+    </div>
+    <div class="cell">
+      <span>실전 4 · 「다가온 트렌드 살리기」 「아님」 수정 예시</span>
+      <b>추상적 평균 답을 내 기준에 맞게 깎아 내기</b>
+      <pre class="codebox">[AI 초안]
+"MZ세대가 브레인롯 밈에 열광하므로 밈 캐릭터를 활용한
+ SNS 바이럴 챌린지를 기획한다."
+
+[우주의 「아님」 표시]
+✕ 이유: 밈 전체가 아니라 캐릭터별 스토리 소비가 핵심이고,
+  단순 챌린지는 피로감이 커서 내 기준 점수보다 밑임.
+
+[수정 최종본]
+"취향 거리 「멈」 영역의 대중 반응을 분리 관찰한 결과,
+ 핵심 동인은 캐릭터 서사다. 1단계 캐릭터 2종 서사 숏폼 →
+ 2단계 댓글 2차 창작 유도 → 3단계 과소비 피로감 모니터링."</pre>
+    </div>
+  </div>
+</section>
+
+<!-- 우주 4: critic-loop + reference-bench + 하네스 -->
+<section class="mod" data-tracks="wooju">
+  <div class="mod-head">
+    <span class="tag teal">우주 ④ · critic-loop · reference-bench · 하네스 실전</span>
+    <h2>0원 위키 스캔 · 레퍼런스 채점 · 첫 리서치 하네스</h2>
+    <p class="cap">실전 1~4에서 내 기준과 평가표를 손에 쥐었습니다. 이제 <strong><code>critic-loop</code>으로 규칙을 봉인</strong>하고, <strong><code>revfactory/harness</code>로 리서치·정리 스킬 1건을 시험하고 회고</strong>합니다.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="cell">
+      <span>실전 4 보강 · 0원 스캔 &amp; 기획 채점 샘플</span>
+      <b>레퍼런스 3개 기준에 맞춰 R0 → R1 PASS</b>
+      <pre class="codebox"># 1) 위키 깨진 링크·빈 필드 0원 스캔 (scripts/wiki_stats.py와 비교)
+critic-init.sh .critic/wiki-check D1,D2 0 0 0 --tiers 1
+critic-run.sh  .critic/wiki-check --target ./trend-agent
+
+# 2) 기획 1장 합격선 봉인 (A1 근거, A2 취향분리, A3 실행성)
+bench-init.sh .bench/plan-w5 A1,A2,A3 3 11
+bench-log.sh  .bench/plan-w5 R0 - 3,2,2 "AI 초안 (아님 수정 전)"
+bench-log.sh  .bench/plan-w5 R1 A1,A2,A3 4,4,4 "아님 3곳 수정 최종본"
+# → 총합 7→12, 모든 항목 4 ≥ 3 → exit 0 (PASS)</pre>
+    </div>
+    <div class="cell teal">
+      <span>실전 5 순서 · 첫 리서치 하네스 + 선택 체험</span>
+      <b>내 규칙을 반영한 스킬 1건 실행 → <code>/harness:evolve</code></b>
+      <small>1. <code>revfactory/harness</code> 설치 후 <code>trend-agent/</code> 목적·<code>my-rules.md</code>·4칸 출력·<code>wiki_stats.py</code>를 설명하며 <code>하네스 구성해줘</code> 실행.<br>2. 생성된 스킬로 <strong>새 주제 1건</strong>을 조사·등록·점검까지 실행.<br>3. 내 4칸 기준과 근거 2건 조건으로 채점 → 아쉬운 점 2가지를 <code>하네스 회고해줘</code>(<code>/harness:evolve</code>)로 반영.<br>4. <em>(선택)</em> <code>wiki_stats.py</code> 자동 점검 Hook 또는 원본 수정 금지 미니 드리밍 제안서(<code>wiki/dream-proposal.md</code>) 1회 체험.</small>
+    </div>
+  </div>
+
   <div class="jump-row">
-    <button class="jump-btn" type="button" data-jump="common">← 공용 탭으로 돌아가기</button>
+    <a class="jump-btn solid" href="https://dominic-dk.github.io/agent-study-blog/assignments/W5-draft/#wooju">우주 W5 과제 전체 보기 →</a>
+    <button class="jump-btn" type="button" data-jump="common">← 공용 탭으로</button>
     <button class="jump-btn blue" type="button" data-jump="donggyun">동균님용 탭 보기 →</button>
   </div>
 </section>
