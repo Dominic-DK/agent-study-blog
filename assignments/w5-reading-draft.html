@@ -654,12 +654,12 @@ critic-run.sh  .critic/rag-hygiene --target ./chainscout-ai</pre>
   </div>
 </section>
 
-<!-- 우주 2: 시각화 2종 -->
+<!-- 우주 2: 시각화 2종 + 라이브 사례 -->
 <section class="mod" data-tracks="wooju">
   <div class="mod-head">
-    <span class="tag teal">우주 ② · 위키 시각화 2종</span>
-    <h2>연결 지도(Obsidian) + 빈도 자동 집계(<code>wiki_stats.py</code>)</h2>
-    <p class="cap">텍스트 폴더는 그대로 두고 <strong>눈으로 보는 창 두 개</strong>만 연결합니다. 하나는 페이지끼리의 연결 지도, 다른 하나는 카테고리와 키워드 빈도를 1초 만에 집계해 주는 결정론적 스크립트입니다.</p>
+    <span class="tag teal">우주 ② · 위키 시각화 2종 &amp; 실제 사례</span>
+    <h2>연결 지도(Obsidian) + 빈도 자동 집계(<code>wiki_stats.py</code>) + 웹 시각화 사례</h2>
+    <p class="cap">텍스트 폴더는 그대로 두고 <strong>눈으로 보는 창</strong>을 연결합니다. 먼저 Obsidian과 자동 집계 스크립트로 시작하고, 아래 실제 라이브 데모를 열어 보며 <strong>「내 질문에 맞는 차트 1~2개」</strong>를 고릅니다.</p>
   </div>
 
   <div class="grid2">
@@ -687,6 +687,33 @@ critic-run.sh  .critic/rag-hygiene --target ./chainscout-ai</pre>
 - 고립 페이지: wiki/성수-베이커리.md, wiki/미역-밀키트.md
 - 4칸 누락: raw/04-clip.md (④ 개인 우연 여부 비어 있음)</pre>
     </div>
+  </div>
+
+  <!-- 직접적인 라이브 시각화 사례: Dominic-DK/year-in-review -->
+  <div class="mod-head" style="padding-top:10px;border-top:1px dashed var(--line)">
+    <span class="tag blue">직접 만져 보는 시각화 사례</span>
+    <h3>흩어진 기록을 인터랙티브 웹 보드로 만든 사례 — <a href="https://dominic-dk.github.io/year-in-review/demo/" target="_blank" rel="noopener">year-in-review 라이브 데모 ↗</a></h3>
+    <p class="cap">도미닉이 1년 치 작업 기록을 단일 HTML 웹 시각화(<a href="https://github.com/Dominic-DK/year-in-review" target="_blank" rel="noopener">GitHub 저장소</a>)로 만든 실제 예시입니다. 이걸 다 따라 만드는 것이 아니라, <strong>「내가 위키에서 알고 싶은 질문에 어떤 차트가 어울리는가」</strong>를 고르는 카탈로그로 열어 보세요.</p>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <thead>
+        <tr><th>내가 알고 싶은 질문</th><th>어울리는 시각화 (<code>year-in-review</code> 사례)</th><th>내 위키(<code>trend-agent/</code>) 적용 예</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>어떤 주제가 중심 허브이고 서로 연결되나?</th><td><strong>연결 지도</strong> (<code>V1 Force Galaxy</code> · Obsidian 그래프 뷰)</td><td>팝업 · 웨이팅 · 스토리 페이지가 어떻게 얽혀 있는지, 고립된 주제가 무엇인지 파악</td></tr>
+        <tr><th>어느 시기에 어떤 카테고리가 몰렸나?</th><td><strong>시간대 밀도 · 스트림 그래프</strong> (<code>V2 캘린더 히트맵</code> · <code>V5 Streamgraph</code>)</td><td>주간·월간 단위로 F&amp;B · 밈 · 공간 스크랩 비중이 어떻게 변하는지 확인</td></tr>
+        <tr><th>수집한 자료 중 몇 건이 「주목」으로 남았나?</th><td><strong>흐름도 · 생키 다이어그램</strong> (<code>V3 Sankey Funnel</code>)</td><td>스크랩 22건 → 카테고리 분류 → 주목(6) · 보류(10) · 제외(6) 전환 흐름을 한눈에 확인</td></tr>
+        <tr><th>요약과 내 저장 이유·원본 근거를 같이 보려면?</th><td><strong>요약 카드 + 근거 서랍</strong> (앞면 핵심 지표 · 뒷면 판단 · 원본 근거)</td><td>카드 앞면에 키워드·취향 거리, 뒤집거나 클릭하면 내 저장 이유 원문과 출처 링크 표시</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cell teal">
+    <span>이번 주 시각화 3단계 (부담 없이 순서대로)</span>
+    <b>필수(Obsidian + 표) → 도전(나만의 단일 <code>wiki/dashboard.html</code>)</b>
+    <small>① <strong>필수</strong>: Obsidian 그래프 뷰 캡처 + <code>scripts/wiki_stats.py</code>로 <code>wiki/dashboard.md</code> 출력.<br>② <strong>도전 (30분)</strong>: 라이브 데모에서 마음에 드는 차트 <strong>1~2개만 골라</strong> Claude Code에게 「내 <code>wiki/</code> 데이터를 읽어 단일 파일 <code>wiki/dashboard.html</code>로 만들어 줘」라고 요청해 브라우저로 열어 보기.<br>③ <strong>결정론적 검증 연결</strong>: <code>year-in-review</code>도 15개 자동 게이트로 수치 합계 불일치·NaN·글자 겹침을 코드로 검사합니다. 내 대시보드도 총 페이지 수 합계가 실제 파일 수와 맞는지 코드로 확인합니다.</small>
   </div>
 </section>
 

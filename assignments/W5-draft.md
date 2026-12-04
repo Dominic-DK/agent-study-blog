@@ -154,6 +154,9 @@ W4에서 원했던 「위키를 시각화해서 한눈에 보기」를 두 가�
    - Claude Code에게 아래 내용을 요청해 `scripts/wiki_stats.py`를 만들고 실행합니다.
      > 「`@trend-agent/wiki/` 전체를 읽어 ① 상위 카테고리별 페이지 수 ② 자주 등장하는 키워드 상위 10개 ③ 링크가 0개인 고립 페이지 ④ 날짜나 4칸 항목이 빠진 페이지를 집계해 `wiki/dashboard.md`(또는 HTML 막대 차트)로 출력하는 `scripts/wiki_stats.py`를 작성해 줘. 작성 전 설계를 5줄로 먼저 보여 줘.」
    - 스크립트 실행 결과를 눈으로 보고, 내가 어떤 주제에 치우쳐 수집했는지 3줄로 정리합니다.
+3. **시각화 참고 사례 살펴보기 (선택 확장: 단일 `wiki/dashboard.html`)**:
+   - [`year-in-review` 라이브 데모](https://dominic-dk.github.io/year-in-review/demo/) ([저장소](https://github.com/Dominic-DK/year-in-review))를 열어 연결 지도 · 캘린더 밀도 · 흐름도(Sankey) · 요약 카드+근거 서랍 등 실제 웹 시각화 예시를 구경합니다.
+   - 여유가 있다면 마음에 드는 차트 **1~2개만 골라** Claude Code에게 `wiki/` 데이터를 읽는 단일 파일 `wiki/dashboard.html`을 만들어 보게 시키고, 총 페이지 수 합계가 실제 파일 수와 일치하는지 확인합니다.
 
 - ✅ **확인**: Obsidian 그래프 뷰 캡처 1장(전후 중 1장 이상), `scripts/wiki_stats.py` 실행 결과(`wiki/dashboard.md`), 내 수집 치우침 3줄 요약이 저장되어 있다.
 
