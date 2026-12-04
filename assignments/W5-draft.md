@@ -22,7 +22,11 @@ search_exclude: true
 
 ## 📖 공통 읽기 (15~20분)
 
-- **[규칙으로 굳히는 길](https://dominic-dk.github.io/agent-study-blog/assignments/w5-reading-draft.html)** — Eval(채점 기준), 판정·근거·확신도 세 칸 출력, LLM과 결정론적 코드의 역할 분리, `revfactory/harness` 실전 순서를 정리했습니다.
+- **[규칙으로 굳히는 길](https://dominic-dk.github.io/agent-study-blog/assignments/w5-reading-draft.html)** — Eval(채점 기준), 판정·근거·확신도 세 칸 출력, LLM과 결정론적 코드의 역할 분리, `Dominic-DK/critic-loop`(Tier 1 · `reference-bench`) 활용 사례, `revfactory/harness` 실전 순서를 정리했습니다.
+- **공통 참고 꾸러미** (`resources/w5-pack/common/critic-loop-samples/`):
+  - `critic-loop-guide.md` — `Dominic-DK/critic-loop` 설치 · 한국어 전환 · 모델 비용 0원 체험 가이드
+  - `sample-donggyun-rag.md` — 동균 RAG 측정 2→4 `reference-bench` 채점 · `anchors/` 샘플 데이터
+  - `sample-wooju-plan.md` — 우주 위키 Tier 1 스캔 · 기획 1장 `reference-bench` 샘플 데이터
 - 읽은 뒤 일요일 진행 로그에 한 문장을 작성합니다. 「내 프로젝트에서 LLM에게 맡길 일은 ○○이고, 코드나 체크리스트(결정론적 규칙)로 못 박을 일은 ○○이다.」
 
 ---
@@ -94,13 +98,15 @@ AI에게 「숫자 빠뜨리지 마」라고 말로만 부탁하지 않고, **�
 
 - ✅ **확인**: 하네스 생성 결과물(`.claude/agents/` 또는 `.claude/skills/`), 1건 실행 채점 결과, `/harness:evolve` 전후 변화가 `docs/harness-eval-log.md`에 남아 있다.
 
-### 📊 실전 5 — W6 발표용 SSOT 1장 완성 · (1시간)
+### 📊 실전 5 — W6 발표용 SSOT 1장 완성 & `critic-loop` 봉인 체험 · (1시간)
 
-`docs/eval-ssot.md`를 W6 최종 발표에서 바로 화면 공유할 수 있는 수준으로 정리합니다.
-
-- 측정 1 → 측정 2 → 측정 3 → 측정 4 전체 점수 추이 표
-- 바꾼 요소 1건당 점수 변화와 유지/되돌림 판단 근거
-- 현재 시스템 구조도(1단계 전처리 ~ 4단계 검증기)와 남은 한계 2가지
+1. `docs/eval-ssot.md`를 W6 최종 발표에서 바로 화면 공유할 수 있는 수준으로 정리합니다.
+   - 측정 1 → 측정 2 → 측정 3 → 측정 4 전체 점수 추이 표
+   - 바꾼 요소 1건당 점수 변화와 유지/되돌림 판단 근거
+   - 현재 시스템 구조도(1단계 전처리 ~ 4단계 검증기)와 남은 한계 2가지
+2. **`Dominic-DK/critic-loop` 0원 체험 (`sample-donggyun-rag.md` 참고)**:
+   - `critic-loop --tiers 1`로 본인 저장소의 선언-구현 불일치·빈 메타데이터를 모델 비용 0원으로 1회 스캔합니다.
+   - `reference-bench`(`bench-init.sh` · `bench-log.sh`)로 측정 2→3→4 결과를 근거 인용(`anchors/`)과 함께 기록해 `KEEP/REVERT` 자동 판정을 체험합니다. *(※ `Tier 3`는 토큰 소모가 크므로 이번 주에는 실행하지 않습니다.)*
 
 ### 🚀 선택 과제 — 에이전트 어댑터 (질문 분해 · 다중 호출) · (2시간)
 
@@ -172,9 +178,11 @@ W4에서 원했던 「위키를 시각화해서 한눈에 보기」를 두 가�
    - **수동 리서치**: 내가 직접 찾은 자료 5건과 저장 이유 기록.
    - **Claude 리서치**: 같은 주제로 Claude에게 웹·위키 리서치를 시켜 자료 5건 확보(근거 링크·날짜 필수).
    - 두 결과를 나란히 비교하며 「AI가 빠르게 찾아 준 것」과 「AI가 놓친 맥락·내 기준보다 낮았던 부분」을 3줄로 채점합니다.
-2. **기획 예제 1장 — 「다가온 트렌드 살리기」**:
-   - 비교한 자료와 위키 근거를 바탕으로 1쪽짜리 기획 초안을 Claude와 작성합니다.
-   - 초안에서 내 심상보다 낮거나 어긋난 부분에 **직접 「아님」을 3곳 이상 표시**하고 이유를 적어 수정한 뒤 최종본을 완성합니다.
+2. **기획 예제 1장 — 「다가온 트렌드 살리기」 & `reference-bench` 채점 (`sample-wooju-plan.md` 참고)**:
+   - 초안을 쓰기 전에 잘 썼다고 생각하는 **레퍼런스 3개**를 골라 평가 항목 3개와 합격선을 `bench-init.sh`로 먼저 봉인합니다(설치가 부담스러우면 `sample-wooju-plan.md`의 `anchors/R0.md`·`R1.md` 형식으로 직접 기록해도 됩니다).
+   - 비교한 자료와 위키 근거를 바탕으로 1쪽짜리 기획 초안을 Claude와 작성하고 `R0` 점수와 근거를 기록합니다.
+   - 초안에서 내 심상보다 낮거나 어긋난 부분에 **직접 「아님」을 3곳 이상 표시**하고 이유를 적어 수정한 뒤 최종본(`R1`)을 다시 채점합니다.
+   - *(함께 체험)* `critic-loop --tiers 1`(비용 0원)으로 `trend-agent/` 폴더를 1회 스캔해 `scripts/wiki_stats.py` 결과와 비교해 봅니다. *(※ `Tier 3`는 토큰 소모가 크므로 실행하지 않습니다.)*
 
 - ✅ **확인**: 수동 vs Claude 비교표, 「아님」 3곳 이상 수정 흔적이 남은 기획 1장 최종본이 저장되어 있다.
 
