@@ -8,11 +8,11 @@
     "signup": "https://github.com/signup"
   },
   "next_meeting": {
-    "title": "중간 공유",
+    "title": "마무리 발표",
     "date": "",
     "time": "",
-    "note": "11/30 ~ 12/6 중 결정",
-    "page": "meetings/W4-midterm/"
+    "note": "12/14 ~ 12/20 중 22:00 이후 결정",
+    "page": "meetings/W6-final/"
   },
   "discord": {
     "bot": "도미닉_에이전트",
