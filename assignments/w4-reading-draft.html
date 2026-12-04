@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>책상 위에 올리는 길</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 모듈마다 그림 하나. AI 책상(컨텍스트) → RAG vs LLM Wiki · SSOT → 주도권 고리 → RAG 고도화(동균) → 위키와 시각화(우주) → 에이전트 기초 뼈대 → 남은 2주. 파랑은 외부 자료·검색, 빨강은 사람이 잡는 기준과 주의 지점. 「생각이 쌓이는 길」「답을 찾는 길」과 같은 시리즈. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --sunk:#E8ECF3; --ink:#141C28; --muted:#566275; --line:#D3DAE5;
+  --hot:#C4302B; --hot-bg:#FBE6E4;
+  --blue:#1F55CC; --blue-bg:#E3EBFC;
+  --amber:#8F5400; --amber-bg:#FAEDD6;
+  --teal:#0F6E56; --teal-bg:#DFF4EE;
+  --display:"Hahmlet","Noto Serif KR","Apple SD Gothic Neo",serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E131A; --surface:#161D27; --sunk:#1F2835; --ink:#E7ECF3; --muted:#9AA6B8; --line:#2B3545;
+    --hot:#FF7067; --hot-bg:#3A1917;
+    --blue:#8CB0FF; --blue-bg:#17264A;
+    --amber:#E7B25C; --amber-bg:#3A2A0E;
+    --teal:#5AD6B3; --teal-bg:#10352B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E131A; --surface:#161D27; --sunk:#1F2835; --ink:#E7ECF3; --muted:#9AA6B8; --line:#2B3545;
+  --hot:#FF7067; --hot-bg:#3A1917;
+  --blue:#8CB0FF; --blue-bg:#17264A;
+  --amber:#E7B25C; --amber-bg:#3A2A0E;
+  --teal:#5AD6B3; --teal-bg:#10352B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:800;letter-spacing:-0.02em}
+h2{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800}
+h3{font-size:1rem;font-weight:600}
+p{margin:0}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+code{font-family:var(--mono);font-size:.86em;background:var(--sunk);border-radius:4px;padding:0 5px}
+
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.lead{font-size:1.05rem;color:var(--muted);max-width:44em}
+.lead strong{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.hero-text{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stamp-card{width:252px;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:14px 16px;font-size:.84rem;line-height:1.85}
+.stamp-card div{display:flex;gap:10px;border-bottom:1px solid var(--line)}
+.stamp-card div:last-child{border-bottom:0}
+.stamp-card span{color:var(--muted);flex:none;width:4.6em}
+.stamp-card b{font-family:var(--display);font-weight:800}
+.stamp-card .hot{color:var(--hot)}
+
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.mod-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.tag{font-size:.74rem;font-weight:600;letter-spacing:.06em;color:var(--hot);border:1px solid var(--hot);border-radius:999px;padding:0 9px;line-height:1.7;white-space:nowrap}
+.tag.blue{color:var(--blue);border-color:var(--blue)}
+.tag.teal{color:var(--teal);border-color:var(--teal)}
+.cap{color:var(--muted);font-size:.95rem;flex-basis:100%;max-width:58em}
+.cap strong{color:var(--ink)}
+
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font-size:.88rem;color:var(--muted);max-width:62em}
+figcaption strong{color:var(--ink)}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body);fill:var(--ink)}
+svg .t{font-size:14px;font-weight:600}
+svg .s{font-size:12px;fill:var(--muted);font-weight:400}
+svg .hot-t{fill:var(--hot);font-size:13px;font-weight:600}
+svg .b-t{fill:var(--blue);font-size:13px;font-weight:600}
+svg .tl-t{fill:var(--teal);font-size:13px;font-weight:600}
+svg .a-t{fill:var(--amber);font-size:13px;font-weight:600}
+svg .lane{font-size:13px;font-weight:600;fill:var(--muted)}
+svg .bx{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+svg .bx.hotb{fill:var(--hot-bg);stroke:var(--hot);stroke-width:2}
+svg .bx.blueb{fill:var(--blue-bg);stroke:var(--blue);stroke-width:1.8}
+svg .bx.tealb{fill:var(--teal-bg);stroke:var(--teal);stroke-width:1.8}
+svg .bx.ambb{fill:var(--amber-bg);stroke:var(--amber);stroke-width:1.6}
+svg .bx.zone{fill:none;stroke:var(--muted);stroke-dasharray:5 4;stroke-width:1.3}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:1.5}
+svg .ln.hot{stroke:var(--hot);stroke-width:2.2}
+svg .ln.blue{stroke:var(--blue);stroke-width:2}
+svg .ln.teal{stroke:var(--teal);stroke-width:2}
+svg .ln.dash{stroke:var(--muted);stroke-dasharray:5 4}
+svg .ah{fill:var(--ink)} svg .ah.hot{fill:var(--hot)} svg .ah.blue{fill:var(--blue)} svg .ah.teal{fill:var(--teal)}
+svg .rail{stroke:var(--line);stroke-width:6;stroke-linecap:round}
+svg .st{fill:var(--surface);stroke:var(--ink);stroke-width:2.4}
+svg .st.now{fill:var(--hot);stroke:var(--hot)}
+svg .bar{fill:var(--blue)} svg .bar.tl{fill:var(--teal)} svg .bar.ht{fill:var(--hot)} svg .bar.am{fill:var(--amber)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cell{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px;min-width:0}
+.cell>span{font-size:.76rem;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.cell>b{font-family:var(--display);font-size:1.05rem;line-height:1.4}
+.cell small{color:var(--muted);font-size:.88rem;line-height:1.55}
+.cell dl{margin:0;display:grid;grid-template-columns:4.8em 1fr;gap:4px 8px;font-size:.88rem}
+.cell dt{color:var(--muted);font-size:.78rem;padding-top:2px}
+.cell dd{margin:0}
+.cell.hot{border-color:var(--hot);background:var(--hot-bg)}
+.cell.blue{border-color:var(--blue);background:var(--blue-bg)}
+.cell.teal{border-color:var(--teal);background:var(--teal-bg)}
+
+/* 인터랙티브 책상 상태 전환 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:.88rem;font-weight:600;transition:all .15s}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.desk-box{border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);padding:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:16px;align-items:center}
+.meter{display:flex;flex-direction:column;gap:8px}
+.meter-bar{height:28px;border-radius:6px;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:flex}
+.seg{display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.seg.sys{background:var(--ink)}
+.seg.mid{background:var(--muted)}
+.seg.fade{background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 6px,var(--hot) 6px,var(--hot) 12px)}
+.seg.now{background:var(--blue)}
+.seg.free{background:transparent;color:var(--muted)}
+.desk-note{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.desk-note b{font-family:var(--display);font-size:1.05rem}
+.desk-note small{color:var(--muted);line-height:1.55}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-size:.8rem;font-weight:600}
+tbody th{font-weight:600;white-space:nowrap}
+
+.say{border-top:2px solid var(--ink);padding-top:14px;font-family:var(--display);font-size:clamp(1.02rem,2.3vw,1.25rem);line-height:1.6;font-weight:600;max-width:42em}
+.say small{display:block;font-family:var(--body);font-weight:400;font-size:.86rem;color:var(--muted);margin-top:6px}
+.notice{border:2px solid var(--hot);border-radius:8px;background:var(--hot-bg);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.notice b{font-family:var(--display);color:var(--hot);font-size:1.05rem}
+.notice p{font-size:.92rem}
+.src{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+
+@media (max-width:800px){
+  .hero,.grid2,.grid3,.grid4,.desk-box{grid-template-columns:1fr}
+  .mod{padding:16px}
+  .wide{min-width:720px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">AI AGENT 스터디 · W4 읽을거리 · 공통</span>
+    <h1>책상 위에 올리는 길</h1>
+    <p class="lead">AI는 내 컴퓨터 폴더나 머릿속을 스스로 보지 못합니다. <strong>지금 책상 위에 올려 둔 종이만 읽고 답합니다.</strong> RAG와 LLM Wiki는 방식은 달라도 AI가 모르는 내용을 책상에 올리는 두 해법입니다. 중간 공유에서 나온 용어와 구조를 그림으로 정리했습니다.</p>
+  </div>
+  <div class="stamp-card" aria-label="이번 주 안내 요약">
+    <div><span>이번 주</span><b>읽기만 (휴식)</b></div>
+    <div><span>소요 시간</span><b>15~20분</b></div>
+    <div><span>전체 일정</span><b class="hot">총 6주 (~12/20)</b></div>
+  </div>
+</header>
+
+<!-- 1. 기억과 책상 -->
+<section class="mod">
+  <div class="mod-head">
+    <span class="tag">기억과 컨텍스트</span>
+    <h2>AI는 왜 잊어버리고, 대화가 길어지면 왜 흔들릴까</h2>
+    <p class="cap">같은 대화방에서는 앞 내용을 계속 책상 위에 올려 두므로 기억하는 것처럼 보입니다. <strong>새 대화방을 열면 책상이 비워지고</strong>, 대화가 길어지면 책상 한가운데 종이가 파묻힙니다.</p>
+  </div>
+
+  <div class="tabs" role="group" aria-label="대화 길이별 책상 상태 선택">
+    <button class="tab" type="button" data-state="new" aria-pressed="false">① 새 대화 (0%)</button>
+    <button class="tab" type="button" data-state="short" aria-pressed="true">② 짧은 대화 (~20%)</button>
+    <button class="tab" type="button" data-state="long" aria-pressed="false">③ 긴 대화 (30~40% 이상)</button>
+  </div>
+
+  <div class="desk-box" id="deskBox">
+    <div class="meter">
+      <div class="meter-bar" id="meterBar"></div>
+      <figcaption id="meterCap"></figcaption>
+    </div>
+    <div class="desk-note">
+      <b id="deskTitle"></b>
+      <small id="deskDesc"></small>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="cell">
+      <span>정보 전달 원리</span>
+      <b>책상 위 종이만 읽는다</b>
+      <small>질문을 보낼 때마다 지시문 · 첨부 파일 · 앞선 대화 전체를 한 덩어리로 묶어 입력합니다.</small>
+    </div>
+    <div class="cell">
+      <span>기억 없음 (Stateless)</span>
+      <b>새 대화는 처음 보는 상태</b>
+      <small>모델 자체는 대화를 저장하지 않습니다. 기억을 이어 가려면 <code>CLAUDE.md</code>나 <code>wiki/</code> 같은 파일을 다시 읽혀야 합니다.</small>
+    </div>
+    <div class="cell hot">
+      <span>실무 기준 · 30~40%</span>
+      <b>길어지면 중간을 놓친다</b>
+      <small>한계(컨텍스트 길이)에 다다르지 않아도 30~40% 지점부터 답이 들쑥날쑥해집니다. 주제가 바뀌면 새 세션으로 나누는 편이 안전합니다.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 2. RAG vs LLM Wiki · SSOT -->
+<section class="mod">
+  <div class="mod-head">
+    <span class="tag blue">같은 목표, 두 해법</span>
+    <h2>RAG와 LLM Wiki는 언제 다르게 쓸까</h2>
+    <p class="cap">두 방식은 이름이 다르지만 출발점은 같습니다. <strong>AI가 모르는 내 자료를 책상 크기에 맞게 올려 주는 일</strong>입니다. 자료의 성격이 정해져 있는지, 계속 자라는지에 따라 선택이 갈립니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 280" role="img" aria-label="AI가 모르는 정보에서 RAG는 고정 자료를 조각과 좌표로 저장해 유사도로 검색하고, LLM Wiki는 파생되고 갱신되는 자료를 목차와 링크로 정리해 질문하며 발전시킨다">
+        <defs>
+          <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah blue" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah teal" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <!-- 왼쪽 출발점 -->
+        <rect class="bx" x="20" y="106" width="160" height="68" rx="8"/>
+        <g text-anchor="middle">
+          <text class="t" x="100" y="135">AI가 모르는 자료</text>
+          <text class="s" x="100" y="156">법령 · 보고서 · 내 생각</text>
+        </g>
+
+        <!-- 위쪽 RAG -->
+        <path class="ln blue" d="M180 124H224V64H256" marker-end="url(#mb)"/>
+        <line class="ln blue" x1="420" y1="64" x2="466" y2="64" marker-end="url(#mb)"/>
+        <line class="ln blue" x1="650" y1="64" x2="696" y2="64" marker-end="url(#mb)"/>
+        <text class="b-t" x="260" y="22">해법 A · RAG (검색 증강 생성)</text>
+        <g text-anchor="middle">
+          <rect class="bx blueb" x="260" y="34" width="160" height="60" rx="6"/>
+          <text class="t" x="340" y="60">고정 · 대용량 자료</text><text class="s" x="340" y="80">법령 · 정책 · 보고서</text>
+          <rect class="bx" x="470" y="34" width="180" height="60" rx="6"/>
+          <text class="t" x="560" y="60">조각 → 좌표 저장</text><text class="s" x="560" y="80">청킹 · 임베딩 · 벡터DB</text>
+          <rect class="bx blueb" x="700" y="34" width="240" height="60" rx="6"/>
+          <text class="t" x="820" y="60">유사도로 필요한 조각 검색</text><text class="s" x="820" y="80">책상에 관련 조각만 올림</text>
+        </g>
+
+        <!-- 아래쪽 LLM Wiki -->
+        <path class="ln teal" d="M180 156H224V214H256" marker-end="url(#mt)"/>
+        <line class="ln teal" x1="420" y1="214" x2="466" y2="214" marker-end="url(#mt)"/>
+        <line class="ln teal" x1="650" y1="214" x2="696" y2="214" marker-end="url(#mt)"/>
+        <path class="ln teal" d="M820 244V268H560V248" marker-end="url(#mt)"/>
+        <text class="tl-t" x="260" y="172">해법 B · LLM Wiki (살이 붙는 지식 베이스)</text>
+        <g text-anchor="middle">
+          <rect class="bx tealb" x="260" y="184" width="160" height="60" rx="6"/>
+          <text class="t" x="340" y="210">파생 · 갱신되는 자료</text><text class="s" x="340" y="230">스크랩 · 메모 · 판단 기준</text>
+          <rect class="bx" x="470" y="184" width="180" height="60" rx="6"/>
+          <text class="t" x="560" y="210">목차와 링크로 정리</text><text class="s" x="560" y="230">index.md · 주제별 페이지</text>
+          <rect class="bx tealb" x="700" y="184" width="240" height="60" rx="6"/>
+          <text class="t" x="820" y="210">질문하며 읽고 다시 반영</text><text class="s" x="820" y="230">질문할수록 내용이 자란다</text>
+          <text class="tl-t" x="690" y="264">답변과 새 생각을 다시 페이지에 축적</text>
+        </g>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="tbl">
+    <table>
+      <thead>
+        <tr><th>구분</th><th>RAG</th><th>LLM Wiki</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>어울리는 자료</th><td>법령·정책·보고서처럼 기준이 정해져 있고 자주 바뀌지 않는 대용량 문서</td><td>스크랩·메모·아이디어처럼 파생되는 내용이 많고 계속 업데이트되는 자료</td></tr>
+        <tr><th>찾는 방법</th><td>문서를 잘라 숫자 좌표로 바꾼 뒤, 질문과 비슷한 조각을 자동 검색</td><td>목차(<code>index.md</code>)와 페이지 간 링크를 보고 필요한 파일만 선택해 읽기</td></tr>
+        <tr><th>장점</th><td>문서가 수천 쪽이어도 빠르고 일관되게 관련 대목을 찾아옴</td><td>내 생각·맥락·판단 근거가 그대로 남고, 질문할수록 구조가 다듬어짐</td></tr>
+        <tr><th>우리 스터디 예</th><td>동균 — 1,430쪽 규모 문서에서 근거와 수치를 찾아 답하기</td><td>우주 — 스크랩과 저장 이유를 쌓아 내 기준과 인사이트를 발견하기</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cell">
+    <span>함께 알아 둘 용어 · SSOT (Single Source of Truth, 단일 진실 공급원)</span>
+    <b>기준 문서 하나만 믿고, 나머지는 거기서 불러온다</b>
+    <small>규칙이나 수치를 여러 파일에 복사해 두면 한쪽을 고쳤을 때 서로 내용이 어긋납니다. <strong>기준이 되는 원본을 한 곳에 두고</strong> 모든 작업과 에이전트가 그 문서만 참조하게 만드는 원칙이 SSOT입니다. 스터디의 <code>_data/study.json</code>이나 <code>CLAUDE.md</code>, 위키의 기준 페이지가 모두 이 역할을 합니다.</small>
+  </div>
+</section>
+
+<!-- 3. 주도권 -->
+<section class="mod">
+  <div class="mod-head">
+    <span class="tag">주도권과 판단 기준</span>
+    <h2>내 기준을 모를 때 AI에게 끌려가지 않는 법</h2>
+    <p class="cap">판단 기준은 머릿속에서 완성된 채로 시작하지 않습니다. <strong>생각을 자세히 남기고, AI의 제안 중 「아님」을 표시하는 과정</strong>에서 비로소 기준이 드러납니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 250" role="img" aria-label="기준 없이 물으면 AI의 평균적인 답에 끌려간다. 반대로 생각과 영감을 자세히 적고 AI 가설에 사람이 아님을 표시하면 기준이 선명해져 다음 질문이 날카로워진다">
+        <defs>
+          <marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah hot" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <text class="lane" x="20" y="24">주도권을 놓치는 흐름</text>
+        <line class="ln dash" x1="220" y1="62" x2="296" y2="62" marker-end="url(#mk)"/>
+        <line class="ln dash" x1="560" y1="62" x2="636" y2="62" marker-end="url(#mk)"/>
+        <g text-anchor="middle">
+          <rect class="bx" x="20" y="36" width="200" height="52" rx="6"/><text class="t" x="120" y="67">기준 없이 막연하게 질문</text>
+          <rect class="bx" x="300" y="36" width="260" height="52" rx="6"/><text class="t" x="430" y="67">AI가 그럴듯한 평균 답 생성</text>
+          <rect class="bx ambb" x="640" y="36" width="300" height="52" rx="6"/><text class="a-t" x="790" y="67">맞는 것 같아 따르게 됨 (주도권 이동)</text>
+        </g>
+
+        <text class="hot-t" x="20" y="132">주도권을 잡는 고리</text>
+        <line class="ln" x1="220" y1="176" x2="266" y2="176" marker-end="url(#mk)"/>
+        <line class="ln" x1="470" y1="176" x2="516" y2="176" marker-end="url(#mk)"/>
+        <line class="ln hot" x1="720" y1="176" x2="766" y2="176" marker-end="url(#mh)"/>
+        <path class="ln hot" d="M855 204V234H120V208" marker-end="url(#mh)"/>
+        <g text-anchor="middle">
+          <rect class="bx" x="20" y="148" width="200" height="56" rx="6"/><text class="t" x="120" y="172">생각 · 영감을</text><text class="s" x="120" y="191">내 말로 자세히 기록</text>
+          <rect class="bx" x="270" y="148" width="200" height="56" rx="6"/><text class="t" x="370" y="172">AI가 정리 · 가설 제시</text><text class="s" x="370" y="191">패턴 후보를 제안</text>
+          <rect class="bx hotb" x="520" y="148" width="200" height="56" rx="6"/><text class="hot-t" x="620" y="172">사람이 「아님」 표시</text><text class="s" x="620" y="191">어긋난 이유를 한 줄로</text>
+          <rect class="bx" x="770" y="148" width="170" height="56" rx="6"/><text class="t" x="855" y="172">내 기준이 선명해짐</text><text class="s" x="855" y="191">다음 질문이 날카로워짐</text>
+          <text class="hot-t" x="488" y="230">수정된 기준이 다음 기록과 지시 파일에 반영된다</text>
+        </g>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid2">
+    <div class="cell">
+      <span>왜 「아님」이 중요한가</span>
+      <b>거부한 이유에 내 기준이 들어 있다</b>
+      <small>AI가 내놓은 해석이 전부 그럴듯해 보일 때, 억지로 맞다고 넘기지 않고 「이건 내 의도와 다르다」고 표시하는 순간 내 판단 기준이 문장으로 바뀝니다.</small>
+    </div>
+    <div class="cell">
+      <span>유행 분석 팁 · 브레인롯 밈 사례</span>
+      <b>내 취향과 대중의 반응을 분리해 보기</b>
+      <small>내 취향과 맞지 않는 유행은 밀어내기 쉽습니다. 「내가 재미없다」와 「남들이 왜 캐릭터 스토리나 밈을 공유하는가」를 떼어 관찰하면 판단이 치우치지 않습니다.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 동균 보강: RAG 다음 단계 -->
+<section class="mod">
+  <div class="mod-head">
+    <span class="tag blue">동균 보강 · RAG 지도</span>
+    <h2>순수 RAG 너머: 전처리 · 하이브리드 · 리랭킹 · 어댑터</h2>
+    <p class="cap">인덱싱 · 청킹 · 벡터화까지 만든 단계가 기본형(순수 RAG)입니다. 실무에서 답변 품질을 높이려면 <strong>1차 검색에서 후보를 빠뜨림 없이 확보하고, 후속 단계에서 정밀하게 선별해 검증</strong>하는 구조로 나아갑니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 156" role="img" aria-label="RAG 고도화 4단계: 1단계 데이터 1차 스크리닝과 권한 정리, 2단계 1차 후보 검색(small 임베딩과 키워드 하이브리드), 3단계 후속 정밀 선별(리랭킹과 답변 숫자 검증), 4단계 에이전트 어댑터 연결">
+        <defs>
+          <marker id="m4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah blue" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <line class="ln blue" x1="216" y1="74" x2="246" y2="74" marker-end="url(#m4b)"/>
+        <line class="ln blue" x1="450" y1="74" x2="480" y2="74" marker-end="url(#m4b)"/>
+        <line class="ln blue" x1="684" y1="74" x2="714" y2="74" marker-end="url(#m4b)"/>
+        <g text-anchor="middle">
+          <rect class="bx" x="20" y="28" width="196" height="92" rx="8"/>
+          <text class="lane" x="118" y="50">1단계 · 넣기 전</text>
+          <text class="t" x="118" y="74">스크리닝 · 권한 정리</text>
+          <text class="s" x="118" y="96">불필요한 문서 제외</text>
+          <text class="s" x="118" y="112">누가 볼 자료인지 구분</text>
+
+          <rect class="bx blueb" x="250" y="28" width="200" height="92" rx="8"/>
+          <text class="b-t" x="350" y="50">2단계 · 1차 검색</text>
+          <text class="t" x="350" y="74">하이브리드 검색</text>
+          <text class="s" x="350" y="96">임베딩(뜻) + 키워드(글자)</text>
+          <text class="s" x="350" y="112">후보를 빠뜨림 없이 확보</text>
+
+          <rect class="bx hotb" x="484" y="28" width="200" height="92" rx="8"/>
+          <text class="hot-t" x="584" y="50">3단계 · 후속 선별</text>
+          <text class="t" x="584" y="74">리랭킹 · 답변 검증</text>
+          <text class="s" x="584" y="96">후보를 다시 읽고 순위 조정</text>
+          <text class="s" x="584" y="112">숫자 · 출처 누락 확인</text>
+
+          <rect class="bx" x="718" y="28" width="222" height="92" rx="8"/>
+          <text class="lane" x="829" y="50">4단계 · 확장</text>
+          <text class="t" x="829" y="74">에이전트 어댑터</text>
+          <text class="s" x="829" y="96">에이전트가 RAG를 도구로 호출</text>
+          <text class="s" x="829" y="112">질문 분해 · 재검색 연결</text>
+        </g>
+        <text class="s" x="20" y="144">실무 사례: 전사 문서를 그대로 넣으면 오탐과 보안 문제가 함께 커지므로, 1단계 스크리닝과 권한 정리가 출발점입니다.</text>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid2">
+    <div class="cell">
+      <span>임베딩 모델 · small vs large</span>
+      <b>둘 중 하나를 고르는 게임이 아니다</b>
+      <dl>
+        <dt>small</dt><dd>눈앞에 딱 맞는 조각은 잘 찾지만, 이어지는 맥락과 관계 파악이 약함</dd>
+        <dt>large</dt><dd>넓은 맥락과 관계는 잘 잡지만, 정작 핵심 수치 조각을 놓칠 수 있음</dd>
+        <dt>실무 해법</dt><dd>1차 검색(<code>small</code> + 키워드)으로 후보를 넉넉히 확보하고, 후속 단계(리랭커 · 에이전트)가 직접 읽고 관계를 판별</dd>
+      </dl>
+    </div>
+    <div class="cell">
+      <span>모델 크기 · SLM vs LLM</span>
+      <b>일 성격에 맞춰 크기를 나눈다</b>
+      <dl>
+        <dt>LLM</dt><dd>크고 범용적인 모델. 복잡한 추론, 종합 요약, 판단에 강하지만 비용과 응답 시간이 큼</dd>
+        <dt>SLM</dt><dd>작고 가벼운 모델. 분류, 형식 변환, 단순 추출처럼 범위가 정해진 일에 빠르고 저렴하게 활용</dd>
+        <dt>적용</dt><dd>모든 단계를 큰 모델로 돌리지 않고, 반복·단순 단계는 작은 모델이나 코드로 분리</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 우주 보강: 위키와 시각화 -->
+<section class="mod">
+  <div class="mod-head">
+    <span class="tag teal">우주 보강 · 위키와 시각화</span>
+    <h2>질문하며 자라는 세컨드 브레인을 눈으로 보기</h2>
+    <p class="cap">위키는 파일을 쌓아 두는 창고가 아닙니다. <strong>질문을 던지고 답을 다듬을수록 페이지가 연결되며 자라고</strong>, 시각화해 보면 내 관심사와 빈도가 한눈에 보입니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 220" role="img" aria-label="왼쪽은 페이지끼리 링크로 이어진 연결 지도(그래프 뷰), 오른쪽은 상위 카테고리와 자주 나오는 빈도를 막대로 정리한 분포 시각화다">
+        <!-- 왼쪽: 연결 지도 -->
+        <rect class="bx" x="20" y="16" width="440" height="188" rx="8"/>
+        <text class="tl-t" x="40" y="42">시각화 ① 연결 지도 (예: Obsidian 그래프 뷰)</text>
+        <line class="ln teal" x1="160" y1="114" x2="260" y2="82"/>
+        <line class="ln teal" x1="160" y1="114" x2="265" y2="148"/>
+        <line class="ln teal" x1="260" y1="82" x2="368" y2="112"/>
+        <line class="ln dash" x1="92" y1="158" x2="160" y2="114"/>
+        <circle cx="160" cy="114" r="24" fill="var(--teal-bg)" stroke="var(--teal)" stroke-width="2"/>
+        <circle cx="260" cy="82" r="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <circle cx="265" cy="148" r="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <circle cx="368" cy="112" r="16" fill="var(--hot-bg)" stroke="var(--hot)" stroke-width="1.8"/>
+        <circle cx="92" cy="158" r="13" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.3"/>
+        <g text-anchor="middle">
+          <text class="tl-t" x="160" y="118">팝업</text>
+          <text class="s" x="260" y="86">웨이팅</text>
+          <text class="s" x="265" y="152">스토리</text>
+          <text class="hot-t" x="368" y="116">규칙</text>
+          <text class="s" x="92" y="162">메모</text>
+        </g>
+        <text class="s" x="40" y="190">어떤 주제가 중심 허브인지, 고립된 페이지가 무엇인지 파악</text>
+
+        <!-- 오른쪽: 빈도·카테고리 -->
+        <rect class="bx" x="492" y="16" width="448" height="188" rx="8"/>
+        <text class="b-t" x="512" y="42">시각화 ② 상위 카테고리 · 빈도 분포</text>
+        <text class="s" x="512" y="80">공간 · 경험</text><rect class="bar tl" x="612" y="64" width="236" height="22" rx="3"/><text class="t" x="858" y="80">14건</text>
+        <text class="s" x="512" y="114">밈 · 스토리</text><rect class="bar" x="612" y="98" width="170" height="22" rx="3"/><text class="t" x="792" y="114">10건</text>
+        <text class="s" x="512" y="148">식음료 · 웰니스</text><rect class="bar am" x="612" y="132" width="118" height="22" rx="3"/><text class="t" x="740" y="148">7건</text>
+        <text class="s" x="512" y="190">내가 반복해서 수집하는 주제와 치우침을 숫자로 확인</text>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid3">
+    <div class="cell teal">
+      <span>세컨드 브레인</span>
+      <b>계속 갱신하는 외부 기억</b>
+      <small>한 번 정리하고 끝나는 노트가 아니라, 새 스크랩과 질문이 들어올 때마다 기존 페이지에 살을 붙이고 고쳐 나가는 구조입니다.</small>
+    </div>
+    <div class="cell">
+      <span>확장 키워드 · Hook (훅)</span>
+      <b>특정 시점에 자동 실행되는 장치</b>
+      <small>개발·에이전트 환경에서 「파일을 저장할 때」「세션을 끝낼 때」처럼 정해진 사건이 일어나면 검증이나 기록을 자동으로 실행하게 거는 규칙입니다.</small>
+    </div>
+    <div class="cell">
+      <span>확장 키워드 · 드리밍 (Dreaming)</span>
+      <b>쉬는 사이 기록을 되짚어 정리</b>
+      <small>사람이 잠든 사이 기억이 정리되듯, 쌓인 대화와 메모를 주기적으로 AI가 다시 훑으며 중복을 합치고 새로운 연결을 제안하는 운영 방식입니다.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 에이전트 기초 뼈대 -->
+<section class="mod">
+  <div class="mod-head">
+    <span class="tag">에이전트 운영 기초</span>
+    <h2>에이전트를 만들기 전에 깔아 두는 네 가지 뼈대</h2>
+    <p class="cap">에이전트는 혼자 알아서 일하는 마법 상자가 아닙니다. <strong>일을 쪼개 맡기고, 공간을 분리하고, 목표에서 벗어나지 않는지 감시하는 구조</strong>가 먼저 있어야 안정적으로 돌아갑니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 226" role="img" aria-label="이슈 시스템에서 일감을 받아 워크트리라는 독립 공간에서 지시 파일을 읽고 부분 작업과 테스트를 수행하며, 위에서 외부 매니저와 메시지 박스가 목표 왜곡을 감시하고 과거 이력을 참조한다">
+        <defs>
+          <marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="m6h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah hot" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <!-- 상단 감시 계층 -->
+        <rect class="bx hotb" x="256" y="14" width="448" height="58" rx="8"/>
+        <g text-anchor="middle">
+          <text class="hot-t" x="480" y="38">목표 왜곡 감시 계층</text>
+          <text class="s" x="480" y="58">외부 매니저(감시 역할) · 메시지 박스 · 과거 이력 추적</text>
+        </g>
+        <line class="ln hot" x1="480" y1="72" x2="480" y2="112" marker-end="url(#m6h)"/>
+
+        <!-- 하단 실행 계층 -->
+        <line class="ln" x1="210" y1="154" x2="252" y2="154" marker-end="url(#m6)"/>
+        <line class="ln" x1="466" y1="154" x2="508" y2="154" marker-end="url(#m6)"/>
+        <line class="ln" x1="704" y1="154" x2="746" y2="154" marker-end="url(#m6)"/>
+        <g text-anchor="middle">
+          <rect class="bx" x="20" y="116" width="190" height="76" rx="8"/>
+          <text class="t" x="115" y="146">① 이슈 시스템</text>
+          <text class="s" x="115" y="166">할 일을 작게 나누어 기록</text>
+          <text class="s" x="115" y="182">완료 기준을 명시</text>
+
+          <rect class="bx blueb" x="256" y="116" width="210" height="76" rx="8"/>
+          <text class="t" x="361" y="146">② 워크트리 · 지시 파일</text>
+          <text class="s" x="361" y="166">독립 환경(worktree) 분리</text>
+          <text class="s" x="361" y="182">AGENTS.md · CLAUDE.md</text>
+
+          <rect class="bx" x="512" y="116" width="192" height="76" rx="8"/>
+          <text class="t" x="608" y="146">③ 부분 작업 · 검증</text>
+          <text class="s" x="608" y="166">컨텍스트 크기 고려해 분할</text>
+          <text class="s" x="608" y="182">테스트 통과 여부 확인</text>
+
+          <rect class="bx" x="750" y="116" width="190" height="76" rx="8"/>
+          <text class="t" x="845" y="146">④ 통합 · 배포</text>
+          <text class="s" x="845" y="166">전체 제품에 합쳐 테스트</text>
+          <text class="s" x="845" y="182">사람이 최종 확인</text>
+        </g>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid4">
+    <div class="cell">
+      <span>1. 일감 나누기</span>
+      <b>이슈 단위 관리</b>
+      <small>큰 요청을 그대로 던지지 않고, 검증 가능한 부분 작업으로 쪼개 이슈에 등록합니다.</small>
+    </div>
+    <div class="cell">
+      <span>2. 공간 분리</span>
+      <b>워크트리 (worktree)</b>
+      <small>작업마다 독립된 작업 폴더를 만들어 서로 코드나 파일이 섞이지 않게 보호합니다.</small>
+    </div>
+    <div class="cell">
+      <span>3. 기준 고정</span>
+      <b>지시 파일</b>
+      <small><code>AGENTS.md</code>·<code>CLAUDE.md</code>에 프로젝트 규칙을 적어 새 세션에서도 같은 기준으로 일하게 합니다.</small>
+    </div>
+    <div class="cell hot">
+      <span>4. 이탈 방지</span>
+      <b>외부 매니저 · 이력</b>
+      <small>에이전트가 목표에서 벗어나지 않는지 바깥에서 감시하고, 과거 이력에서 필요한 맥락을 다시 불러옵니다.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 남은 2주 안내 -->
+<section class="mod">
+  <div class="mod-head">
+    <span class="tag">남은 2주</span>
+    <h2>6주 마감(12/20) 기준, 이제 두 걸음 남았습니다</h2>
+  </div>
+
+  <div class="notice">
+    <b>일정 정정 · 총 6주(12/20 마무리)로 진행합니다</b>
+    <p>중간 공유 중 8주 이야기가 잠시 나왔으나 착오였습니다. 원래 약속한 6주 일정에 맞춰 남은 W5(구현) · W6(마무리 발표) 동안 부담 없이 완결할 수 있도록 범위를 조정했습니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 128" role="img" aria-label="W1부터 W3까지 기초를 마쳤고, 지금 W4는 읽을거리와 휴식, W5는 핵심 구현, W6는 12월 20일까지 마무리 발표다">
+        <line class="rail" x1="80" y1="54" x2="880" y2="54"/>
+        <g text-anchor="middle">
+          <circle class="st" cx="80" cy="54" r="11"/><text class="s" x="80" y="28">W1~W3 완료</text><text class="s" x="80" y="92">기초 · 첫 버전</text>
+          <circle class="st now" cx="346" cy="54" r="13"/><text class="hot-t" x="346" y="28">W4 · 지금</text><text class="hot-t" x="346" y="92">개념 정리 · 휴식</text><text class="s" x="346" y="110">~12/6 (과제 없음)</text>
+          <circle class="st" cx="613" cy="54" r="11"/><text class="t" x="613" y="28">W5 · 다음 주</text><text class="t" x="613" y="92">사람이 확인하는 구조</text><text class="s" x="613" y="110">~12/13 (핵심 구현)</text>
+          <circle class="st" cx="880" cy="54" r="11"/><text class="t" x="880" y="28">W6 · 마무리</text><text class="t" x="880" y="92">최종 발표 · 회고</text><text class="s" x="880" y="110">12/14~20 중 하루</text>
+        </g>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid2">
+    <div class="cell blue">
+      <span>다음 주(W5) 예고 · 동균</span>
+      <b>RAG 다음 단계 검증하기</b>
+      <small>검색 로그 확인, 답변 숫자 검증, 하이브리드 또는 리랭킹 적용으로 「왜 이 구조가 더 나은가」를 수치로 보여 주는 단계로 넘어갑니다.</small>
+    </div>
+    <div class="cell teal">
+      <span>다음 주(W5) 예고 · 우주</span>
+      <b>위키 사용법 다지기 + 시각화</b>
+      <small>쌓인 위키를 연결 지도와 카테고리·빈도 관점으로 눈으로 확인하고, 리서치 분석으로 넘어갈 발판을 마무리합니다.</small>
+    </div>
+  </div>
+
+  <p class="say">에이전트를 만들기 전에, 먼저 AI 책상 위에 무엇을 올리고 무엇을 사람이 확인할지 정하는 일이 전부입니다.<small>이번 주는 여기까지 읽고 편하게 쉬세요.</small></p>
+</section>
+
+<footer class="src">
+  <span>AI Agent 스터디 · W4 중간 공유(2026-12-03) 논의와 회의록(#47)을 바탕으로 정리했습니다.</span>
+  <span>참고 개념: 컨텍스트 길이와 Lost in the Middle · RAG(검색 증강 생성) · LLM Wiki · SSOT(Single Source of Truth) · Git Worktree</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  const states = {
+    new: {
+      segs: [
+        { cls:'free', w:100, label:'비어 있는 책상 (0%)' }
+      ],
+      cap: '새 대화방을 열면 이전 기록이 전혀 없는 빈 책상으로 시작합니다.',
+      title: '① 새 대화 — 깨끗하지만 내 맥락이 없다',
+      desc: '모델은 이전 세션을 기억하지 못합니다. 프로젝트 규칙(CLAUDE.md)이나 기준 문서(wiki/ · 검색 결과)를 책상에 먼저 올려 주어야 정확하게 답합니다.'
+    },
+    short: {
+      segs: [
+        { cls:'sys', w:10, label:'지시' },
+        { cls:'now', w:12, label:'대화·자료' },
+        { cls:'free', w:78, label:'여유 공간 (~80%)' }
+      ],
+      cap: '지시문과 필요한 자료가 한눈에 들어와 앞·중간·뒤를 모두 정확하게 반영합니다.',
+      title: '② 짧은 대화 — 가장 안정적인 구간',
+      desc: '책상에 여유가 충분합니다. 규칙 누락이 거의 없고, 올려 둔 근거를 빠짐없이 참고해 일관된 품질로 답합니다.'
+    },
+    long: {
+      segs: [
+        { cls:'sys', w:10, label:'앞' },
+        { cls:'fade', w:35, label:'중간 파묻힘 (30~40% 이상)' },
+        { cls:'now', w:15, label:'최근' },
+        { cls:'free', w:40, label:'남은 공간' }
+      ],
+      cap: '한계까지 다 채우지 않아도 30~40% 지점부터 중간 규칙이 흐려지며 답이 흔들립니다.',
+      title: '③ 긴 대화 — 품질이 갑자기 떨어지는 구간',
+      desc: '앞부분과 방금 한 말만 뚜렷하고 중간 지시는 놓치기 쉽습니다. 작업 단위가 바뀌면 요약만 남기고 새 대화방에서 다시 시작하는 편이 훨씬 정확합니다.'
+    }
+  };
+  const bar = document.getElementById('meterBar');
+  const cap = document.getElementById('meterCap');
+  const title = document.getElementById('deskTitle');
+  const desc = document.getElementById('deskDesc');
+  const tabs = document.querySelectorAll('.tab');
+
+  function render(key){
+    const s = states[key];
+    bar.innerHTML = s.segs.map(g => `<div class="seg ${g.cls}" style="width:${g.w}%">${g.label}</div>`).join('');
+    cap.textContent = s.cap;
+    title.textContent = s.title;
+    desc.textContent = s.desc;
+    tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.state === key)));
+  }
+  tabs.forEach(t => t.addEventListener('click', () => render(t.dataset.state)));
+  render('short');
+})();
+</script>
+</body>
+</html>
