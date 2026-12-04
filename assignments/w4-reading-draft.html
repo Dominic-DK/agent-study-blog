@@ -155,10 +155,32 @@ details.deep summary .d-title{font-family:var(--display);font-size:1.04rem;line-
 details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
 .deep-body{padding:4px 16px 18px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:14px}
 
+/* 상단 트랙 탭 바 (공용 / 동균님용 / 우주님용) */
+.track-nav{position:sticky;top:10px;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid var(--ink);border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:0 6px 20px rgba(20,28,40,.08)}
+.track-btn{background:transparent;border:1px solid transparent;border-radius:8px;padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;transition:all .15s;min-width:0}
+.track-btn:hover{background:var(--sunk)}
+.track-btn .tb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.track-btn b{font-family:var(--display);font-size:1.02rem;line-height:1.3}
+.track-btn .tb-cnt{font-family:var(--mono);font-size:.75rem;padding:1px 7px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.track-btn small{font-size:.8rem;color:var(--muted);line-height:1.35}
+.track-btn[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.track-btn[aria-selected="true"] small{color:color-mix(in srgb,var(--bg) 78%,transparent)}
+.track-btn[aria-selected="true"] .tb-cnt{background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg)}
+.track-btn[data-tab="donggyun"][aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.track-btn[data-tab="wooju"][aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.track-btn[data-tab="donggyun"][aria-selected="true"] small,.track-btn[data-tab="wooju"][aria-selected="true"] small{color:rgba(255,255,255,.85)}
+.track-btn[data-tab="donggyun"][aria-selected="true"] .tb-cnt,.track-btn[data-tab="wooju"][aria-selected="true"] .tb-cnt{background:rgba(255,255,255,.22);color:#fff}
+section.mod.is-hidden{display:none}
+.jump-row{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}
+.jump-btn{background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 14px;font-size:.88rem;font-weight:600}
+.jump-btn.blue{border-color:var(--blue);color:var(--blue)}
+.jump-btn.teal{border-color:var(--teal);color:var(--teal)}
+
 .src{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
 
 @media (max-width:800px){
   .hero,.grid2,.grid3,.grid4,.desk-box{grid-template-columns:1fr}
+  .track-nav{grid-template-columns:1fr;position:static}
   .mod{padding:16px}
   .wide{min-width:720px}
 }
@@ -169,19 +191,34 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
 
 <header class="hero">
   <div class="hero-text">
-    <span class="eyebrow">AI AGENT 스터디 · W4 읽을거리 · 공통</span>
+    <span class="eyebrow">AI AGENT 스터디 · W4 읽을거리 · 상시 참고 자료</span>
     <h1>책상 위에 올리는 길</h1>
-    <p class="lead">AI는 내 컴퓨터 폴더나 머릿속을 스스로 보지 못합니다. <strong>지금 책상 위에 올려 둔 종이만 읽고 답합니다.</strong> RAG와 LLM Wiki는 방식은 달라도 AI가 모르는 내용을 책상에 올리는 두 해법입니다. 중간 공유에서 나온 용어와 구조를 그림으로 정리했습니다.</p>
+    <p class="lead">AI는 내 컴퓨터 폴더나 머릿속을 스스로 보지 못합니다. <strong>지금 책상 위에 올려 둔 종이만 읽고 답합니다.</strong> 한 번에 다 외우지 않아도 됩니다. 앞으로 작업하다 헷갈릴 때마다 필요한 탭만 열어 보는 참고 자료입니다.</p>
   </div>
   <div class="stamp-card" aria-label="이번 주 안내 요약">
-    <div><span>이번 주</span><b>읽기만 (휴식)</b></div>
-    <div><span>소요 시간</span><b>15~20분</b></div>
+    <div><span>성격</span><b>상시 참고 자료</b></div>
+    <div><span>이번 주</span><b>필요한 탭만 읽기</b></div>
     <div><span>전체 일정</span><b class="hot">총 6주 (~12/20)</b></div>
   </div>
 </header>
 
+<nav class="track-nav" role="tablist" aria-label="읽을거리 대상별 탭">
+  <button class="track-btn" type="button" role="tab" data-tab="common" aria-selected="true">
+    <span class="tb-top"><b>공용</b><span class="tb-cnt">5절</span></span>
+    <small>컨텍스트 · RAG vs 위키 · 주도권 · 에이전트 · 일정</small>
+  </button>
+  <button class="track-btn" type="button" role="tab" data-tab="donggyun" aria-selected="false">
+    <span class="tb-top"><b>동균님용</b><span class="tb-cnt">RAG · 심화</span></span>
+    <small>RAG 다음 단계 · small/large · SLM/LLM · 도구 원리</small>
+  </button>
+  <button class="track-btn" type="button" role="tab" data-tab="wooju" aria-selected="false">
+    <span class="tb-top"><b>우주님용</b><span class="tb-cnt">위키 · 심화</span></span>
+    <small>위키 시각화 · 세컨드 브레인 · 도구 뚜껑 열기</small>
+  </button>
+</nav>
+
 <!-- 1. 기억과 책상 -->
-<section class="mod">
+<section class="mod" data-tracks="common">
   <div class="mod-head">
     <span class="tag">기억과 컨텍스트</span>
     <h2>AI는 왜 잊어버리고, 대화가 길어지면 왜 흔들릴까</h2>
@@ -225,7 +262,7 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
 </section>
 
 <!-- 2. RAG vs LLM Wiki · SSOT -->
-<section class="mod">
+<section class="mod" data-tracks="common">
   <div class="mod-head">
     <span class="tag blue">같은 목표, 두 해법</span>
     <h2>RAG와 LLM Wiki는 언제 다르게 쓸까</h2>
@@ -301,7 +338,7 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
 </section>
 
 <!-- 3. 주도권 -->
-<section class="mod">
+<section class="mod" data-tracks="common">
   <div class="mod-head">
     <span class="tag">주도권과 판단 기준</span>
     <h2>내 기준을 모를 때 AI에게 끌려가지 않는 법</h2>
@@ -382,7 +419,7 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
 </section>
 
 <!-- 4. 동균 보강: RAG 다음 단계 -->
-<section class="mod">
+<section class="mod" data-tracks="donggyun">
   <div class="mod-head">
     <span class="tag blue">동균 보강 · RAG 지도</span>
     <h2>순수 RAG 너머: 전처리 · 하이브리드 · 리랭킹 · 어댑터</h2>
@@ -448,10 +485,16 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
       </dl>
     </div>
   </div>
+
+  <div class="cell hot">
+    <span>실무 핵심 · 구축은 끝이 아니라 시작</span>
+    <b>RAG도 LLM Wiki처럼 질문하며 끝없이 다듬는 후속 작업이 본게임이다</b>
+    <small>인덱싱과 벡터DB를 구축했다고 끝나지 않습니다. 실무에서는 다양한 질문을 계속 던져 보며 의도대로 답이 나오는지 확인하고, 틀린 질문마다 <strong>전처리(청킹 · 표 정리 · 메타데이터 보강)와 후처리(리랭킹 · 숫자/출처 검증 · 거절 규칙)를 반복</strong>해 원하는 수준까지 높이는 과정이 계속 이어집니다.</small>
+  </div>
 </section>
 
 <!-- 5. 우주 보강: 위키와 시각화 -->
-<section class="mod">
+<section class="mod" data-tracks="wooju">
   <div class="mod-head">
     <span class="tag teal">우주 보강 · 위키와 시각화</span>
     <h2>질문하며 자라는 세컨드 브레인을 눈으로 보기</h2>
@@ -513,7 +556,7 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
 </section>
 
 <!-- 6. 에이전트 기초 뼈대 -->
-<section class="mod">
+<section class="mod" data-tracks="common">
   <div class="mod-head">
     <span class="tag">에이전트 운영 기초</span>
     <h2>에이전트를 만들기 전에 깔아 두는 네 가지 뼈대</h2>
@@ -586,10 +629,68 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
       <small>에이전트가 목표에서 벗어나지 않는지 바깥에서 감시하고, 과거 이력에서 필요한 맥락을 다시 불러옵니다.</small>
     </div>
   </div>
+
+  <!-- 에이전트화 5단계 사다리 -->
+  <figure>
+    <h3>에이전트화로 가는 다섯 단계 사다리</h3>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 198" role="img" aria-label="1단계 수동 유즈케이스, 2단계 하네스 적용 1건 시험까지는 아직 반자동 시작 전이고, 3단계 Eval과 주도권으로 원하는 품질 도달, 4단계 결정론적 규칙화를 거쳐야 5단계 오케스트레이션과 에이전트화가 시작된다">
+        <defs>
+          <marker id="m6s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="m6sh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <!-- 구간 안내 -->
+        <rect x="16" y="10" width="356" height="24" rx="4" fill="var(--sunk)"/>
+        <text class="s" x="194" y="26" text-anchor="middle">여기까지는 아직 반자동의 시작도 못 온 단계</text>
+        <rect x="388" y="10" width="368" height="24" rx="4" fill="var(--hot-bg)"/>
+        <text class="hot-t" x="572" y="26" text-anchor="middle">지금 스터디 핵심 · Eval과 규칙을 만드는 구간</text>
+        <rect x="772" y="10" width="172" height="24" rx="4" fill="var(--blue-bg)"/>
+        <text class="b-t" x="858" y="26" text-anchor="middle">비로소 시작!</text>
+
+        <line class="ln" x1="184" y1="98" x2="200" y2="98" marker-end="url(#m6s)"/>
+        <line class="ln hot" x1="372" y1="98" x2="388" y2="98" marker-end="url(#m6sh)"/>
+        <line class="ln hot" x1="564" y1="98" x2="580" y2="98" marker-end="url(#m6sh)"/>
+        <line class="ln hot" x1="756" y1="98" x2="772" y2="98" marker-end="url(#m6sh)"/>
+
+        <g text-anchor="middle">
+          <rect class="bx" x="16" y="48" width="168" height="100" rx="8"/>
+          <text class="lane" x="100" y="70">1단계 · 수동</text>
+          <text class="t" x="100" y="92">테스트 폴더 실행</text>
+          <text class="s" x="100" y="114">목적 정리 · 수동 진행</text>
+          <text class="s" x="100" y="132">결과 눈으로 확인</text>
+
+          <rect class="bx" x="204" y="48" width="168" height="100" rx="8"/>
+          <text class="lane" x="288" y="70">2단계 · 하네스</text>
+          <text class="t" x="288" y="92">스킬로 1건 시험</text>
+          <text class="s" x="288" y="114">harness 설치 · 설명</text>
+          <text class="s" x="288" y="132">아직 채점 기준 없음</text>
+
+          <rect class="bx hotb" x="392" y="48" width="172" height="100" rx="8"/>
+          <text class="hot-t" x="478" y="70">3단계 · Eval</text>
+          <text class="t" x="478" y="92">주도권 · 품질 확보</text>
+          <text class="s" x="478" y="114">스칼라·벡터로 판정</text>
+          <text class="s" x="478" y="132">원하는 수준 도달</text>
+
+          <rect class="bx hotb" x="584" y="48" width="172" height="100" rx="8"/>
+          <text class="hot-t" x="670" y="70">4단계 · 규칙화</text>
+          <text class="t" x="670" y="92">결정론적 검증 고정</text>
+          <text class="s" x="670" y="114">평가표 · 코드 · Hook</text>
+          <text class="s" x="670" y="132">흔들리지 않는 합격선</text>
+
+          <rect class="bx blueb" x="776" y="48" width="168" height="100" rx="8"/>
+          <text class="b-t" x="860" y="70">5단계 · 자동화</text>
+          <text class="t" x="860" y="92">오케스트레이션 시작</text>
+          <text class="s" x="860" y="114">반자동 → 에이전트화</text>
+          <text class="s" x="860" y="132">반복 회고 · 진화</text>
+        </g>
+        <text class="s" x="16" y="176">하네스를 깔아 한 번 돌려 보더라도 결과를 내가 채점(Eval)하지 못하면 아직 반자동 전 단계입니다. 주도권 + 품질 + 결정론적 규칙화가 갖춰져야 에이전트화가 시작됩니다.</text>
+      </svg>
+    </div>
+  </figure>
 </section>
 
 <!-- 6.5 심화 · 뚜껑 열어 보기 (선택) -->
-<section class="mod">
+<section class="mod" data-tracks="donggyun wooju">
   <div class="mod-head">
     <span class="tag blue">더 깊이 보기 · 선택</span>
     <h2>궁금할 때만 펼쳐 보세요 — 도구 뚜껑 열어 보기</h2>
@@ -762,11 +863,37 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
       </div>
     </details>
 
+    <!-- 심화 4: revfactory/harness -->
+    <details class="deep">
+      <summary>
+        <span class="d-num">심화 ④</span>
+        <div>
+          <div class="d-title">하네스(Harness) 스킬이란 무엇이고 어떻게 쓰나</div>
+          <div class="d-sub">revfactory/harness 소개 · 설치 · 수동 유즈케이스부터 Eval까지 연결하는 사용 순서</div>
+        </div>
+      </summary>
+      <div class="deep-body">
+        <p class="cap"><a href="https://github.com/revfactory/harness" target="_blank" rel="noopener">revfactory/harness</a>는 프로젝트 설명을 바탕으로 Claude Code용 에이전트 팀, 전문 스킬(<code>.claude/skills/</code>), 오케스트레이션 구조를 설계해 주는 플러그인입니다. 단, <strong>먼저 테스트 폴더에서 수동으로 유즈케이스를 한 번 돌려 본 뒤</strong> 설치해 써야 프로젝트 설명이 구체적으로 나옵니다.</p>
+        <div class="grid2">
+          <div class="cell">
+            <span>설치 방법 (택 1)</span>
+            <b>플러그인 또는 글로벌 스킬 복사</b>
+            <small>① 마켓플레이스 설치:<br><code>/plugin marketplace add revfactory/harness</code><br><code>/plugin install harness@harness-marketplace</code><br><br>② 직접 복사:<br><code>cp -r skills/harness ~/.claude/skills/harness</code><br><code>cp -r skills/evolve ~/.claude/skills/harness-evolve</code></small>
+          </div>
+          <div class="cell hot">
+            <span>실전 사용 순서 (반자동 입구까지)</span>
+            <b>수동 확인 → 하네스 생성 → 1건 시험 → Eval</b>
+            <small>1. 테스트 폴더에서 목적을 정하고 수동으로 유즈케이스 1건을 실행해 결과 확인<br>2. 하네스 설치 후 프로젝트 목적과 막힌 점을 설명하며 <code>하네스 구성해줘</code> 실행<br>3. 생성된 스킬로 같은 유즈케이스 1건 실행<br>4. 결과를 내 기준으로 채점(Eval)하고, 부족한 점을 <code>하네스 회고해줘</code>(<code>/harness:evolve</code>)로 규칙에 반영</small>
+          </div>
+        </div>
+      </div>
+    </details>
+
   </div>
 </section>
 
 <!-- 7. 남은 2주 안내 -->
-<section class="mod">
+<section class="mod" data-tracks="common">
   <div class="mod-head">
     <span class="tag">남은 2주</span>
     <h2>6주 마감(12/20) 기준, 이제 두 걸음 남았습니다</h2>
@@ -805,6 +932,44 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
   </div>
 
   <p class="say">에이전트를 만들기 전에, 먼저 AI 책상 위에 무엇을 올리고 무엇을 사람이 확인할지 정하는 일이 전부입니다.<small>이번 주는 여기까지 읽고 편하게 쉬세요.</small></p>
+  <div class="jump-row">
+    <button class="jump-btn blue" type="button" data-jump="donggyun">동균님용 탭 보기 →</button>
+    <button class="jump-btn teal" type="button" data-jump="wooju">우주님용 탭 보기 →</button>
+  </div>
+</section>
+
+<!-- 트랙별 마무리 안내 (동균님용) -->
+<section class="mod" data-tracks="donggyun">
+  <div class="mod-head">
+    <span class="tag blue">동균님 W5 예고</span>
+    <h2>다음 주에는 RAG 고도화를 수치로 검증합니다</h2>
+  </div>
+  <div class="cell blue">
+    <span>남은 2주 (6주 마감 · ~12/20)</span>
+    <b>검색 로그 확인 · 답변 숫자 검증 · 하이브리드 또는 리랭킹</b>
+    <small>이번 주는 여기까지 가볍게 읽고 쉬시면 됩니다. 다음 주 W5에서 「왜 이 구조가 더 나은가」를 직접 확인해 봅니다.</small>
+  </div>
+  <div class="jump-row">
+    <button class="jump-btn" type="button" data-jump="common">← 공용 탭으로 돌아가기</button>
+    <button class="jump-btn teal" type="button" data-jump="wooju">우주님용 탭도 구경하기 →</button>
+  </div>
+</section>
+
+<!-- 트랙별 마무리 안내 (우주님용) -->
+<section class="mod" data-tracks="wooju">
+  <div class="mod-head">
+    <span class="tag teal">우주님 W5 예고</span>
+    <h2>다음 주에는 위키를 다지고 눈으로 확인합니다</h2>
+  </div>
+  <div class="cell teal">
+    <span>남은 2주 (6주 마감 · ~12/20)</span>
+    <b>위키 사용법 다지기 · 연결 지도와 카테고리/빈도 시각화</b>
+    <small>심화 카드는 궁금할 때만 천천히 열어 보세요. 다음 주 W5에서 시각화까지 정리하고 리서치 분석의 발판을 마무리합니다.</small>
+  </div>
+  <div class="jump-row">
+    <button class="jump-btn" type="button" data-jump="common">← 공용 탭으로 돌아가기</button>
+    <button class="jump-btn blue" type="button" data-jump="donggyun">동균님용 탭도 구경하기 →</button>
+  </div>
 </section>
 
 <footer class="src">
@@ -863,6 +1028,34 @@ details.deep summary .d-sub{font-size:.84rem;font-weight:400;color:var(--muted)}
   }
   tabs.forEach(t => t.addEventListener('click', () => render(t.dataset.state)));
   render('short');
+
+  // 상단 트랙 탭 전환 (공용 / 동균님용 / 우주님용) + URL 해시 연동
+  const trackBtns = document.querySelectorAll('.track-btn');
+  const sections = document.querySelectorAll('section.mod[data-tracks]');
+  const validTabs = new Set(['common', 'donggyun', 'wooju']);
+
+  function setTrack(tabKey, scrollTop){
+    const key = validTabs.has(tabKey) ? tabKey : 'common';
+    trackBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === key)));
+    sections.forEach(sec => {
+      const list = (sec.dataset.tracks || '').split(/\s+/);
+      sec.classList.toggle('is-hidden', !list.includes(key));
+    });
+    if (location.hash !== '#' + key) {
+      history.replaceState(null, '', '#' + key);
+    }
+    if (scrollTop) {
+      const nav = document.querySelector('.track-nav');
+      if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  trackBtns.forEach(b => b.addEventListener('click', () => setTrack(b.dataset.tab, false)));
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => setTrack(btn.dataset.jump, true));
+  });
+  window.addEventListener('hashchange', () => setTrack(location.hash.replace('#', ''), false));
+  setTrack(location.hash.replace('#', '') || 'common', false);
 })();
 </script>
 </body>
