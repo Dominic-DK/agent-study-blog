@@ -72,6 +72,7 @@ nav_order: 3
 ## W6 🎙 마무리 발표 · 회고
 
 - **발표 구성**: 문제 → 구조 → 데모 → 효과 → 한계와 다음 단계
+- **읽을거리 · 자립 로드맵**: [스스로 이어가는 길](resources/ieoganeun-gil.html) · [W6 — 마무리 발표와 스스로 이어가는 큰 단계 설계](assignments/W6.md)
 - 상호 피드백 → 도미닉 총평(실무 적용 · 포트폴리오로 정리하는 법) → KPT 회고
 - 안건 · 회의록 → [meetings/W6-final.md](meetings/W6-final.md)
 
