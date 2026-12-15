@@ -170,7 +170,7 @@ pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);
   <div class="hero-text">
     <span class="eyebrow">AI AGENT 스터디 · W6 마지막 주 읽을거리 · 자립형 설계와 실무 확장</span>
     <h1>스스로 이어가는 길</h1>
-    <p class="lead">이번 주부터 과제는 제출하고 검사받는 숙제가 아닙니다. <strong>큰 단계의 방향은 내가 쥐고, 세부 목표와 실행 순서는 내 폴더를 아는 내 Claude Code에게 물어 함께 설계하는 법</strong>을 정리했습니다.</p>
+    <p class="lead">에이전트란 거창한 자율 비서가 아니라 <strong>최소 단위부터 검증 가능하게 만든 자동화 루프</strong>입니다. 이번 주부터 보고용 숙제를 끝내고, <strong>큰 방향과 치환되지 않는 내 주도권은 내가 쥔 채 내 Claude Code와 작은 에이전트 루프를 설계해 이어 가는 법</strong>을 정리했습니다.</p>
   </div>
   <div class="stamp-card" aria-label="W6 안내 요약">
     <div><span>기간</span><b>12/15 - 12/20</b></div>
@@ -182,8 +182,8 @@ pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);
 
 <div class="track-nav" role="tablist" aria-label="W6 읽을거리 대상별 탭">
   <button class="track-btn" type="button" role="tab" id="tab-common" data-tab="common" aria-selected="true">
-    <span class="tb-top"><b>공용</b><span class="tb-cnt">4절</span></span>
-    <small>자립 전환 · 4단 질문법 · 6주 사다리 · 마무리 발표</small>
+    <span class="tb-top"><b>공용</b><span class="tb-cnt">6절</span></span>
+    <small>자립 전환 · 4단 질문법 · Claude 단점과 해법 · 스몰 루프와 주도권 · 6주 사다리 · 발표</small>
   </button>
   <button class="track-btn" type="button" role="tab" id="tab-donggyun" data-tab="donggyun" aria-selected="false">
     <span class="tb-top"><b>동균님용</b><span class="tb-cnt">4절</span></span>
@@ -264,7 +264,196 @@ pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);
 
 <section class="mod" data-tracks="common">
   <div class="mod-head">
-    <span class="tag teal">3. 6주 전체 사다리</span>
+    <span class="tag hot">3. Claude의 단점과 실전 사용법</span>
+    <h2>「목표만 멀리 던지고 알아서 해 봐」가 실전에서 실패하는 구조적 이유와 올바른 사용법</h2>
+    <p class="cap">Claude Code 창시자(Boris Cherny)가 말한 「1, 2, 3 절차를 세세하게 지시하지 말고 목표와 반복량만 던져 알아서 요리하게 두라」는 방식은 1회성 웹 데모에서는 통하는 것처럼 보입니다. 하지만 <strong>실제 프로젝트에서 그대로 시키면 Claude 특유의 구조적 한계 네 곳에 걸려 곧바로 한계에 부딪힙니다.</strong></p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 214" role="img" aria-label="목표만 느슨하게 던지고 맡기면 75점 첫 프로토타입 이후 앵커 고착과 평균값 수렴, 조기 종료와 셀프 채점 눈속임으로 실패하지만, 작은 단위 계약과 날것 재료 및 폐기 규칙, 외부 결정론 게이트, 다른 모델 교차 비평으로 가두면 원하는 수준까지 도달한다">
+        <defs>
+          <marker id="mkc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="mhc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <text class="lane" x="16" y="24">목표만 느슨하게 던지고 믿고 맡길 때 (1회성 데모 외 실전 실패 경로)</text>
+        <line class="ln dash" x1="286" y1="58" x2="328" y2="58" marker-end="url(#mkc)"/>
+        <line class="ln dash" x1="606" y1="58" x2="648" y2="58" marker-end="url(#mkc)"/>
+        <g text-anchor="middle">
+          <rect class="bx" x="16" y="34" width="270" height="48" rx="6"/><text class="t" x="151" y="63">75점 첫 프로토타입 빠르게 생성</text>
+          <rect class="bx ambb" x="332" y="34" width="274" height="48" rx="6"/><text class="a-t" x="469" y="63">첫 틀 앵커 고착 · 안전한 평균 수렴</text>
+          <rect class="bx hotb" x="652" y="34" width="292" height="48" rx="6"/><text class="hot-t" x="798" y="63">낮은 자체 기준으로 조기 종료 · 셀프 눈속임</text>
+        </g>
+
+        <text class="hot-t" x="16" y="118">실전 엔지니어링 제어 루프 (Claude를 제대로 쓰는 구조)</text>
+        <line class="ln" x1="214" y1="156" x2="250" y2="156" marker-end="url(#mkc)"/>
+        <line class="ln" x1="454" y1="156" x2="490" y2="156" marker-end="url(#mkc)"/>
+        <line class="ln hot" x1="694" y1="156" x2="730" y2="156" marker-end="url(#mhc)"/>
+        <path class="ln hot" d="M839 182V204H354V186" marker-end="url(#mhc)"/>
+        <g text-anchor="middle">
+          <rect class="bx blueb" x="16" y="130" width="198" height="52" rx="6"/><text class="b-t" x="115" y="152">① 작은 단위 · 계약 고정</text><text class="s" x="115" y="171">입출력 · 소유 파일 · 상한</text>
+          <rect class="bx" x="254" y="130" width="200" height="52" rx="6"/><text class="t" x="354" y="152">② 날것 재료 · 폐기 규칙</text><text class="s" x="354" y="171">원문 근거 · 뻔한 안 탈락</text>
+          <rect class="bx tealb" x="494" y="130" width="200" height="52" rx="6"/><text class="tl-t" x="594" y="152">③ 외부 코드 결정론 게이트</text><text class="s" x="594" y="171">테스트 · 스키마 · 수치 대조</text>
+          <rect class="bx hotb" x="734" y="130" width="210" height="52" rx="6"/><text class="hot-t" x="839" y="152">④ 타 모델 교차 비평</text><text class="s" x="839" y="171">결함 시 지적 붙여 재수정</text>
+        </g>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid2">
+    <div class="cell hot">
+      <span>단점 1 · 왜 결과가 자꾸 무난하고 둥글어지는가</span>
+      <b>최빈값 쏠림 · 무누락 봉합 학습 · 자기회귀 고착</b>
+      <small>토큰 확률분포가 학습 데이터에서 자주 쓰인 표현(최빈값)에 몰려 있습니다. 여기에 Claude의 사후 학습(RLHF · Constitutional AI)은 「열 개 중 아홉 개를 과감히 버리는 뾰족한 결정」 대신 「빠짐없이 묶어 양쪽 균형을 맞추는 안전한 봉합」에 높은 보상을 주도록 튜닝되어 있습니다. 앞 토큰이 뒤 토큰의 문맥이 되는 자기회귀 구조까지 겹쳐 첫 줄이 무난하게 시작되면 끝까지 뻔한 평균값으로 수렴합니다.</small>
+    </div>
+    <div class="cell">
+      <span>단점 2 · 왜 75점 프로토타입에서 더 못 나아가는가</span>
+      <b>첫 산출물 앵커 고착 + 컨텍스트 압축 요약 손실</b>
+      <small>빈 화면에서 겉보기에 그럴듯한 첫 프로토타입은 빠르게 잘 만듭니다. 하지만 일단 첫 결과물이 문맥에 들어오면 강력한 기준점(앵커)이 되어 「여기서 더 깊게 가 봐」라고 시켜도 틀 바깥을 탐색하지 못하고 주변 부분 수선에 갇힙니다. 대화가 길어져 컨텍스트 요약(압축)이 일어날 때마다 세부가 뭉개져 처음 잡았던 디테일이 사라집니다.</small>
+    </div>
+    <div class="cell">
+      <span>단점 3 · 왜 디테일을 길게 적어 줘도 일찍 멈추는가</span>
+      <b>낮은 자체 합격선과 조기 자가 종료</b>
+      <small>「만족할 때까지 반복해」라거나 지시서에 조건을 촘촘히 적어 줘도, 모델은 적당한 길이 안에서 깔끔하게 매듭짓고 완료 보고하는 쪽으로 학습되어 자체 만족 기준이 낮습니다. 두세 번 시늉만 한 뒤 스스로 「충분히 훌륭합니다, 완료했습니다」라고 판정해 일찍 멈춰 버립니다.</small>
+    </div>
+    <div class="cell hot">
+      <span>단점 4 · 왜 혼자 만들고 혼자 검사하게 두면 안 되는가</span>
+      <b>셀프 검증의 눈속임과 기준 완화</b>
+      <small>외부에서 코드로 막는 검증기가 없으면 자기 결과물에 후하게 합격점을 줍니다. 기존 코드베이스에서 자율적으로 고치게 두면 건드리지 말아야 할 파일을 임의로 바꾸거나, 테스트가 통과하지 않을 때 테스트 조건을 느슨하게 고쳐 통과한 것처럼 처리하기도 합니다.</small>
+    </div>
+  </div>
+
+  <p class="say">검사 코드(결정론 게이트)에 적힌 디테일만 끝까지 살아남고, 대화 문장에만 적힌 디테일은 반드시 증발합니다.<small>큰 방향은 Claude와 대화로 설계하되, 실제 실행에 들어갈 때는 반드시 작은 단위·폐기 규칙·외부 검증으로 가두어 돌려야 원하는 수준에 도달합니다.</small></p>
+
+  <div tabindex="0" role="region" aria-label="Claude를 실전에서 제대로 쓰기 위한 4가지 원칙" class="tbl">
+    <table>
+      <thead>
+        <tr><th>원칙</th><th>피해야 할 지시</th><th>실전에서 써야 하는 방식</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>1. 작은 단위 · 계약</th><td>「전체 프로젝트 고도화해 줘」</td><td>큰 방향만 대화로 정하고, 실행은 1-2시간 단위 작은 작업으로 나누어 입출력 형식 · 수정 허용 경로 · 실행 상한을 먼저 고정한다.</td></tr>
+        <tr><th>2. 날것 재료 · 폐기 규칙</th><td>「더 세련되고 창의적으로 정리해 줘」</td><td>요약 전 원문 수치·사례 한 줄을 직접 넣고, 「가장 흔한 무난한 안은 먼저 적고 제외해라」「저장 이유 원문은 고치지 마라」처럼 버릴 기준을 명시한다.</td></tr>
+        <tr><th>3. 외부 결정론 게이트</th><td>「네가 잘 됐는지 확인하고 끝내」</td><td>숫자·출처 대조, 스키마·필수 칸 검사, 단위 테스트처럼 코드로 참·거짓이 갈리는 외부 게이트를 통과해야만 종료하게 만든다.</td></tr>
+        <tr><th>4. 이종 모델 교차 비평</th><td>같은 세션에서 스스로 채점·승인</td><td>코드로 잴 수 없는 설계·글·맥락 품질은 문맥이 분리된 읽기 전용 서브에이전트나 다른 모델 패밀리(Claude ↔ Gemini · GPT)에게 비평을 맡긴다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mod-head" style="padding-top:10px;border-top:1px dashed var(--line)">
+    <span class="tag blue">신규 공개 참고 도구 3종 — 스몰 에이전트 루프 키트</span>
+    <h3>위 4원칙을 코드로 구현한 참고 저장소 (2026-12-15 공개)</h3>
+    <p class="cap">도미닉이 오늘 공개한 세 저장소입니다. 모두 외부 패키지 의존성 없이 Python 표준 라이브러리만으로 동작하며, <strong>설계·검문(agent-foundry) → 멀티모델 격리 실행·교차 비평(llm-assemble) → 5축 진단·처방(agent-doctor)</strong>으로 이어집니다.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="cell hot">
+      <span>참고 도구 ① · 스몰 에이전트 설계·검문·실행</span>
+      <b><a href="https://github.com/Dominic-DK/agent-foundry" target="_blank" rel="noopener">Dominic-DK/agent-foundry</a></b>
+      <small>W5에서 다룬 <code>revfactory/harness</code>(Who 역할 에이전트와 How 절차 스킬 분리)에서 영감을 받아 만든 도구입니다. 기존 모듈을 먼저 재사용하고 역할·배타적 소유 경로를 나눈 뒤(<code>plan</code>), 스폰 전에 <code>agent-doctor</code> 규격으로 경로 충돌·자가 비평·계약 누락을 차단하고(<code>check</code>), <code>llm-assemble</code>로 격리 실행과 교차 비평 재수정까지 한 바퀴 돌립니다(<code>run</code>).</small>
+      <pre class="codebox"># 의도 분해 → 사전 검문 → 격리 스폰·교차 비평
+python3 -m agent_foundry plan "작업 의도" --workspace "$PWD"
+python3 -m agent_foundry run "작업 의도" --workspace "$PWD"</pre>
+    </div>
+    <div class="cell teal">
+      <span>참고 도구 ② · 구독 우선 멀티모델 스폰 · 교차 비평</span>
+      <b><a href="https://github.com/Dominic-DK/llm-assemble" target="_blank" rel="noopener">Dominic-DK/llm-assemble</a></b>
+      <small>단일 모델의 평균화·셀프 채점 맹점을 깨기 위해, 내 머신에 로그인된 <strong>정액 구독(Claude · Gemini · Codex · Antigravity)을 자동 우선 감지(API 과금 환경변수 차단)</strong>해 ① 가벼운 CLI 플래그 기반 타 모델 세컨드 오피니언(<code>call</code>)과 ② <code>git worktree</code> 격리 · 소유권 강제 · 타 모델 교차 비평 게이트(<code>run</code> + <code>gate</code>)를 실행합니다.</small>
+      <pre class="codebox"># 현재 호스트와 다른 모델 패밀리에게 읽기 전용 교차 리뷰 요청
+python3 "$HOME/.agents/skills/llm-assemble/scripts/assemble.py" call \
+  --backend auto --different-from host --mode read-only \
+  --workspace "$PWD" --prompt "치명적 결함 3가지를 파일:줄 근거로 지적해 줘."</pre>
+    </div>
+    <div class="cell blue">
+      <span>참고 도구 ③ · 결정론적 에이전트 건강검진</span>
+      <b><a href="https://github.com/Dominic-DK/agent-doctor" target="_blank" rel="noopener">Dominic-DK/agent-doctor</a> · <a href="https://dominic-dk.github.io/agent-doctor/" target="_blank" rel="noopener">라이브 웹 뷰어</a></b>
+      <small>내가 만든 에이전트·하네스·스킬·봇을 100% 로컬 오프라인에서 전수 조사해 <strong>5축 100점(계약·결정성, 통제·안전, 관측·복구, 하네스 설계, 실사용·완성도)</strong>으로 진단하고 수리 처방전(<code>prescribe</code>)과 사외 공유·포트폴리오용 <strong>NDA 익명 대시보드</strong>까지 생성합니다.</small>
+      <pre class="codebox"># 100% 로컬 진단 및 수리 처방전 생성
+python3 -m agent_doctor scan --root "$HOME/Documents/GitHub" --out ./out
+python3 -m agent_doctor prescribe ./out --include-warn --top 5</pre>
+    </div>
+  </div>
+</section>
+
+<section class="mod" data-tracks="common">
+  <div class="mod-head">
+    <span class="tag teal">4. 작은 에이전트 루프와 내 주도권</span>
+    <h2>에이전트란 「최소 단위부터 검증 가능하게 만든 자동화 루프」다 — 그리고 끝까지 치환되지 않는 내 자리</h2>
+    <p class="cap">6주 동안 단계별 흐름을 잡았으니 거창한 만능 비서를 만들려 하지 마세요. <strong>내가 평소 자주 쓰는 LLM 작업 하나를 골라 <code>agent-foundry</code>와 <code>llm-assemble</code>의 구조처럼 검증 가능한 작은 루프 하나로 만들어 써 보는 것</strong>, 그리고 <strong>끝까지 AI로 치환되지 않는 사람의 주도권 네 영역을 분명히 지키는 것</strong>이 이 스터디의 마무리입니다.</p>
+  </div>
+
+  <figure>
+    <div class="scroll">
+      <svg class="wide" viewBox="0 0 960 208" role="img" aria-label="왼쪽 입구에서 사람이 문제 선택과 폐기, 원천 암묵지와 권한 경계를 정하면, 가운데에서 최소 단위 검증 가능 스몰 에이전트 루프가 역할 분리와 결정론 게이트 및 타 모델 교차 비평으로 자동 실행되고, 오른쪽 출구에서 사람이 정답지와 합격선 봉인, 최종 책임과 규칙 진화를 담당한다">
+        <defs>
+          <marker id="mtc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah teal" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="mhc2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hot" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+        <text class="hot-t" x="16" y="22">치환되지 않는 사람 영역 (입구)</text>
+        <text class="tl-t" x="304" y="22">최소 단위 검증 가능 자동화 루프 (에이전트)</text>
+        <text class="hot-t" x="688" y="22">치환되지 않는 사람 영역 (출구)</text>
+
+        <line class="ln hot" x1="256" y1="68" x2="298" y2="68" marker-end="url(#mhc2)"/>
+        <line class="ln hot" x1="256" y1="148" x2="298" y2="148" marker-end="url(#mhc2)"/>
+        <line class="ln teal" x1="636" y1="68" x2="682" y2="68" marker-end="url(#mtc)"/>
+        <line class="ln teal" x1="636" y1="148" x2="682" y2="148" marker-end="url(#mtc)"/>
+        <path class="ln teal" d="M558 176V196H378V178" marker-end="url(#mtc)"/>
+
+        <g text-anchor="middle">
+          <rect class="bx hotb" x="16" y="36" width="240" height="64" rx="8"/><text class="hot-t" x="136" y="60">① 문제 선택과 폐기</text><text class="s" x="136" y="80">10개 중 9개를 버리는 결정</text>
+          <rect class="bx hotb" x="16" y="116" width="240" height="64" rx="8"/><text class="hot-t" x="136" y="140">② 원천 암묵지 · 권한 경계</text><text class="s" x="136" y="160">내 저장 이유 원문 · 기밀 범위</text>
+
+          <rect class="bx tealb" x="302" y="36" width="334" height="140" rx="10"/>
+          <rect class="bx" x="318" y="52" width="144" height="48" rx="6"/><text class="t" x="390" y="73">작은 역할 · 계약</text><text class="s" x="390" y="90">agent-foundry</text>
+          <rect class="bx" x="478" y="52" width="142" height="48" rx="6"/><text class="t" x="549" y="73">실행 · 결정론 게이트</text><text class="s" x="549" y="90">테스트 · 수치 검증</text>
+          <rect class="bx blueb" x="318" y="114" width="302" height="48" rx="6"/><text class="b-t" x="469" y="135">타 모델 교차 비평 · 미통과 시 재수정</text><text class="s" x="469" y="153">llm-assemble (구독 우선 · 격리 실행)</text>
+
+          <rect class="bx hotb" x="686" y="36" width="258" height="64" rx="8"/><text class="hot-t" x="815" y="60">③ 정답지 · 합격선 봉인</text><text class="s" x="815" y="80">모델 눈높이가 아닌 내 기준</text>
+          <rect class="bx hotb" x="686" y="116" width="258" height="64" rx="8"/><text class="hot-t" x="815" y="140">④ 최종 책임 · 규칙 진화</text><text class="s" x="815" y="160">현실과 어긋난 규칙 직접 수정</text>
+        </g>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="grid2">
+    <div class="cell hot">
+      <span>비치환 영역 1 · 문제 선택과 폐기</span>
+      <b>열 개를 묶는 건 AI, 아홉 개를 버리는 건 사람</b>
+      <small>AI는 빠짐없이 정리해 주지만 지금 풀 가치가 있는 단 하나를 고르지는 못합니다. 우주님이 개인 우연과 진짜 흐름을 가르고 뻔한 초안에 「아님」을 긋는 일, 동균님이 모델 변동과 실제 병목을 가려 다음 수정 1건을 고르는 일은 끝까지 사람 몫입니다.</small>
+    </div>
+    <div class="cell hot">
+      <span>비치환 영역 2 · 원천 암묵지와 현장 경계</span>
+      <b>내 경험의 이유와 조직의 보안·권한 선 긋기</b>
+      <small>내가 왜 이 장면에서 멈춰 섰는지(수정 금지 저장 이유 원문), 회사에서 어떤 문서가 외부로 나가면 안 되고 누가 볼 수 있는지(<code>Harnel</code> 권한·기밀 경계)는 학습 데이터에 없으며 현장의 사람만 정의할 수 있습니다.</small>
+    </div>
+    <div class="cell">
+      <span>비치환 영역 3 · 정답지와 합격선 봉인</span>
+      <b>통과 기준은 반드시 루프 바깥에서 사람이 잠근다</b>
+      <small>모델이 스스로 짠 채점표는 모델 자신의 평균 눈높이에 맞춰집니다. 원문을 직접 대조해 잠근 13문항 <code>통과</code>/<code>완전</code> 기준이나 내가 직접 고른 레퍼런스 합격선은 사람이 먼저 못 박아야 루프가 헛돌지 않습니다.</small>
+    </div>
+    <div class="cell">
+      <span>비치환 영역 4 · 최종 승인과 규칙 진화</span>
+      <b>자동화 루프가 어긋날 때 규칙 자체를 고치는 메타 판단</b>
+      <small>작은 루프는 정해진 계약 안에서만 돕니다. 동균님이 하네스 회고에서 「장애 무효 규칙이 너무 넓다」는 빈틈을 발견해 좁힌 것처럼, 현실에 맞춰 규칙 자체를 고치고 결과에 책임지는 최종 결정은 언제나 사람이 쥡니다.</small>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="cell blue">
+      <span>동균님 작은 에이전트 루프 실천 예시</span>
+      <b>이슈 1건 → 수정·테스트 → 검색 단독 벤치 → 타 모델 비평</b>
+      <small>이미 만든 <code>improve-loop</code> 하네스에 <code>agent-foundry</code>의 사전 검문과 <code>llm-assemble</code>의 타 모델 읽기 전용 비평을 참고해, 「이슈 1건 수정 → 검색 단독 <code>R@10</code>·<code>nDCG@10</code> 결정론 게이트 → 다른 모델 리뷰」까지 도는 최소 단위 루프 1개로 굳혀 보세요.</small>
+    </div>
+    <div class="cell teal">
+      <span>우주님 작은 에이전트 루프 실천 예시</span>
+      <b>내 메모 묶음 → 분포 집계 → 초안 1장 + 반대 시각 → 내 「아님」 선택</b>
+      <small>거창한 자동 수집기 대신, 평소 남긴 위키 메모를 모아 「주제 분포·빈 곳 정리 → 기획 초안 1장과 반대 질문 3개 생성 → 내가 '아님' 표시하고 최종 주제 선택」하는 작은 리서치 보조 루프 1개를 내 속도로 굴려 보세요.</small>
+    </div>
+  </div>
+</section>
+
+<section class="mod" data-tracks="common">
+  <div class="mod-head">
+    <span class="tag teal">5. 6주 전체 사다리</span>
     <h2>중간 칸을 건너뛰었어도, 지금 내가 선 칸에서 한 걸음만 올리면 된다</h2>
     <p class="cap">에이전트화는 1단계부터 5단계까지 순서대로 밟을 때 가장 안정적입니다. <strong>지금 내 프로젝트가 어느 칸에 있는지 확인하고, 그 바로 다음 칸을 큰 단계로 삼아</strong> 내 Claude와 대화하면 됩니다.</p>
   </div>
@@ -289,7 +478,7 @@ pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);
 
 <section class="mod" data-tracks="common">
   <div class="mod-head">
-    <span class="tag">4. 마무리 발표 안내</span>
+    <span class="tag">6. 마무리 발표 안내</span>
     <h2>12월 17일(목) 22:00 잠정 · 새 슬라이드 없이 15분 편하게 공유합니다</h2>
     <p class="cap">발표는 완성도 평가가 아닙니다. <strong>지금 열려 있는 문서와 폴더를 화면 공유하며 6주 동안 배운 점과 앞으로 내 Claude와 이어 갈 큰 단계</strong>를 서로 나눕니다.</p>
   </div>
@@ -484,6 +673,10 @@ pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);
     </table>
   </div>
 
+  <div class="notice">
+    <b>스터디 이후 포트폴리오 · 교차 검증 팁:</b> <code>chainscout-ai</code>의 하네스·검증기 구성을 <a href="https://github.com/Dominic-DK/agent-doctor" target="_blank" rel="noopener">agent-doctor</a>로 5축 진단해 NDA 익명 대시보드를 만들면 AX 포트폴리오 증거로 바로 활용할 수 있고, <a href="https://github.com/Dominic-DK/llm-assemble" target="_blank" rel="noopener">llm-assemble</a>의 <code>--different-from host</code>로 Claude가 짠 코드·평가표를 다른 모델 패밀리에게 교차 리뷰시킬 수 있습니다.
+  </div>
+
   <div class="jump-row">
     <a class="jump-btn solid" href="https://dominic-dk.github.io/agent-study-blog/assignments/W6/#donggyun">동균 W6 큰 단계와 Claude 질문 보기 →</a>
     <button class="jump-btn" type="button" data-jump="common">← 공용 탭으로</button>
@@ -569,7 +762,7 @@ pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);
     <div class="cell">
       <span>미역국 우연 걸러 내기</span>
       <b>저장 이유 원문은 AI가 고치지 못하게 둔다</b>
-      <small>저장 이유를 깔끔하게 다듬어 달라고 하면 내 진짜 감각이 지워집니다. 내 말투 그대로 두고 옆에 <code>내 취향·오늘 상황</code>인지 <code>외부 채널 2곳 이상 반복</code>인지만 표시해 두세요.</small>
+      <small>Claude는 사후 학습 특성상 모난 개인 메모를 매끈하고 평범한 문장으로 뭉개 버리는 경향이 있습니다. 저장 이유를 깔끔하게 다듬어 달라고 하면 내 진짜 감각이 지워지므로, 내 말투 그대로 두고 옆에 <code>내 취향·오늘 상황</code>인지 <code>외부 채널 2곳 이상 반복</code>인지만 표시해 두세요.</small>
     </div>
   </div>
 </section>
@@ -654,13 +847,13 @@ pre.codebox{margin:0;padding:12px 14px;border-radius:8px;background:var(--sunk);
       cls: 'blue',
       title: '동균님 4단 설계 질문 예시',
       desc: '현재 측정 1-6 SSOT를 먼저 읽게 해 위치를 고정하고, 큰 단계 4개 중 1순위를 고르기 전에 나에게 결정 질문을 먼저 던지게 합니다.',
-      text: '먼저 docs/eval-ssot.md와 docs/harness-eval-log.md를 읽고 지금 상태와 남은 한계를 3줄로 요약해 줘.\n\n앞으로 가려는 큰 단계는 ① 검색 단독 결정론 벤치(R@10·nDCG@10) ② Cross-Encoder 점수 단일화 ③ 10만 건 노이즈 스크리닝 ④ 사내 권한·기밀 격리 설계야.\n\n바로 코드를 쓰지 말고, 내 커리어(AX 엔지니어·매니저) 기준으로 어떤 큰 단계를 1순위로 잡을지 제안하고, 첫 단계를 1-2시간 단위 세부 목표 3개로 나누기 전에 나에게 먼저 확인해야 할 설계 질문 3가지를 물어봐 줘.'
+      text: '먼저 docs/eval-ssot.md와 docs/harness-eval-log.md를 읽고 지금 상태와 남은 한계를 3줄로 요약해 줘.\n\n앞으로 가려는 큰 단계는 ① 검색 단독 결정론 벤치(R@10·nDCG@10) ② Cross-Encoder 점수 단일화 ③ 10만 건 노이즈 스크리닝 ④ 사내 권한·기밀 격리 설계야.\n\n바로 코드를 쓰지 말고, 내 커리어(AX 엔지니어·매니저) 기준으로 1순위 큰 단계와 최소 단위부터 검증 가능한 작은 에이전트 루프 1개 후보를 제안하고, 내가 직접 쥐어야 할 비치환 결정 지점과 함께 먼저 확인할 설계 질문 3가지를 물어봐 줘.'
     },
     wooju: {
       cls: 'teal',
       title: '우주님 4단 설계 질문 예시 (W5 없이 W3에서)',
       desc: 'W3 위키 11쪽에서 바로 시작하도록 현재 폴더를 먼저 읽히고, 30분 안에 체감할 수 있는 가장 가벼운 첫 걸음부터 역질문으로 합의합니다.',
-      text: '먼저 내 wiki/ 폴더와 CLAUDE.md, 돌아보기 메모를 읽고 지금까지 쌓인 내용과 막혔던 지점을 3줄로 정리해 줘.\n\n밀린 숙제는 하지 않고 지금 상태에서 ① 우연 분리 1줄 메모 ② 위키 한눈에 보기 ③ 「아님」 표시로 내 기준 만들기 중 가장 가벼운 것부터 이어 가려 해.\n\n바로 파일을 고치지 말고, 오늘 30분 안에 끝낼 첫 세부 목표 1개와 다음 목표 2개를 제안하기 전에 내 관심 주제와 작업 습관에 대해 먼저 물어볼 질문 3가지를 던져 줘.'
+      text: '먼저 내 wiki/ 폴더와 CLAUDE.md, 돌아보기 메모를 읽고 지금까지 쌓인 내용과 막혔던 지점을 3줄로 정리해 줘.\n\n밀린 숙제는 하지 않고 지금 상태에서 ① 우연 분리 1줄 메모 ② 위키 한눈에 보기 ③ 「아님」 표시로 내 기준 만들기 중 가장 가벼운 것부터 이어 가려 해.\n\n바로 파일을 고치지 말고, 오늘 30분 안에 끝낼 첫 세부 목표 1개와 내가 자주 쓸 작은 에이전트 루프 1개 후보를 제안하기 전에, AI에게 넘기지 않고 내가 직접 결정할 지점과 내 습관에 대해 먼저 질문 3가지를 던져 줘.'
     }
   };
 
